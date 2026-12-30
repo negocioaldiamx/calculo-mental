@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Cálculo al instante</title>
+<meta name="claude:search" content="Curso de cálculo mental por niveles, en español, al estilo de los cursos de mecanografía. Va de novato a experto con prueba de ubicación, pasos guiados y rangos. Se practican sumas, restas, multiplicación, división, fracciones, porcentajes, estimación y tablas del 1 al 12 con tiempo meta, estrellas, exámenes, repaso espaciado y gráficas de avance. Pantalla oscura con teclado numérico grande para celular. También: entrenador de matemáticas, mental math, times tables.">
+<style>
+:root{--bg:#0b1220;--card:#131c2e;--card2:#1b2740;--tx:#e8eefc;--mu:#9db0d3;--ac:#4f8cff;--ok:#22c55e;--wa:#f59e0b;--ba:#ef4444;--ln:#223253}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:manipulation}
+body{color-scheme:dark;line-height:1.4;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#app{max-width:560px;margin:0 auto;padding:16px 16px 100px;user-select:none;-webkit-user-select:none}
+h1{font-size:24px;line-height:1.15;margin:2px 0 12px}h2{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 8px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.stat{background:var(--card);border-radius:14px;padding:10px 8px;text-align:center}.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stat span,.mu{font-size:13px;color:var(--mu)}
+button{font:inherit;color:var(--tx);background:var(--card2);border:0;border-radius:14px;padding:12px 14px;min-height:48px;cursor:pointer}
+button:active{filter:brightness(1.25)}button:focus-visible,summary:focus-visible{outline:3px solid #9cc0ff;outline-offset:2px}
+.big{background:#2f6fe0;color:#fff;font-size:18px;font-weight:700;min-height:62px;width:100%;margin-bottom:10px}
+.big small{display:block;font-weight:500;font-size:13px;opacity:.9}
+.sec{width:100%;margin-bottom:10px;font-weight:600}
+.ghost{background:transparent;color:var(--mu);min-height:44px;padding:8px 6px}
+.prog{height:10px;background:#0a101d;border-radius:8px;overflow:hidden;margin:8px 0 4px}.prog i{display:block;height:100%;background:var(--ok);width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chip{min-height:44px;min-width:48px;padding:8px 12px;border-radius:12px;font-weight:600}.chip.on{background:#2f6fe0;color:#fff}
+.seg{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:14px;margin-bottom:14px}.seg button{flex:1;background:transparent;min-height:44px;padding:8px 4px;color:var(--mu)}.seg button.on{background:var(--card2);color:#fff;font-weight:700}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0e1626;border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border-radius:0;background:transparent;color:var(--mu);font-size:13px;min-height:60px;padding:7px 2px}nav button.on{color:#fff;font-weight:700}nav svg{display:block;margin:0 auto 2px}
+.trk{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);margin-bottom:10px;padding:12px 14px}
+.trk .o{flex:none;width:46px;height:46px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:26px;font-weight:700;color:#9cc0ff}
+.trk .m{flex:1}.trk .m b{font-size:17px}.trk .prog{margin:6px 0 3px}
+.sk{padding:12px 0;border-top:1px solid var(--ln)}.sk:first-of-type{border-top:0}.sk>b{display:block;margin-bottom:8px;font-size:15px}
+.lvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.lv{padding:8px 4px 6px;min-height:58px;border-radius:12px;font-size:13px;line-height:1.25;text-align:center}
+.lv .s{display:block;font-size:15px;letter-spacing:1px;color:#46587d}.s em{font-style:normal;color:#ffc53d}
+.lv.ps{background:#17412c}.lv.nx{background:#2f6fe0}.lv.nx .s{color:#a9c6ff}.lv.lk{background:#111a2b;color:#71829f}
+.steps{list-style:none;padding:0;margin:8px 0 0;font-size:18px;font-variant-numeric:tabular-nums}.steps li{margin:4px 0}
+.ex{background:#0a101d;border-radius:12px;padding:10px 14px;margin-top:10px}.ex b{font-size:20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.top .t{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:#0a101d;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok)}.bar i.mid{background:var(--wa)}.bar i.over{background:var(--ba)}
+.q{font-weight:800;text-align:center;font-variant-numeric:tabular-nums;min-height:92px;display:grid;place-items:center;margin-top:8px;line-height:1.15}
+.q.w{font-size:20px;font-weight:600;line-height:1.35;text-align:left;place-items:center start}
+.slots{font-size:42px;font-weight:700;text-align:center;letter-spacing:.12em;min-height:56px;color:#7fb0ff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.pad button{font-size:28px;font-weight:700;min-height:64px;padding:4px}.pad .sm{font-size:16px;font-weight:600;color:var(--mu)}
+.pad.off{opacity:.35}
+.fb{border-radius:16px;padding:16px;margin-top:8px}.fb.ok{background:#0f3d24;text-align:center}.fb.sl{background:#46310a}.fb.no{background:#4a1a1a}
+.fb .h{font-size:24px;font-weight:800}.fb button{margin-top:12px;width:100%;background:#2f6fe0;color:#fff;font-weight:700;min-height:60px;font-size:18px}.fb button.wait{opacity:.4}
+.stars{font-size:56px;text-align:center;color:#33435f;line-height:1;letter-spacing:6px;margin:6px 0 10px}.stars em{font-style:normal;color:#ffc53d}
+.grid{display:grid;grid-template-columns:18px repeat(12,1fr);gap:3px;font-size:11px}.grid div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:5px;color:#fff;font-weight:700}.grid .h{color:var(--mu);font-weight:600}
+.c0{background:#263349}.c1{background:#b91c1c}.c2{background:#b45309}.c3{background:#857f12}.c4{background:#4d7c0f}.c5{background:#15803d}.grid .sel{outline:2px solid #fff}
+.leg{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mu);margin-top:8px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tr-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}.tr-row .n{width:34px;font-weight:700}.tr-row .prog{flex:1;margin:0}.tr-row .v{width:86px;text-align:right;color:var(--mu);font-size:13px}
+ul{padding-left:18px;margin:6px 0}li{margin:5px 0}
+summary{cursor:pointer;min-height:32px}
+textarea{width:100%;min-height:90px;background:#0a101d;color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:8px;font:16px monospace;user-select:text;-webkit-user-select:text}
+.warn{background:#46310a;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+.gs{background:#0a101d;border-radius:12px;padding:8px 14px;margin:6px 0;font-size:17px;font-variant-numeric:tabular-nums}.gs .mu{font-size:13px}.gs b{color:#7fb0ff}
+.pad .go{background:#2f6fe0;color:#fff;font-size:18px}.pad.x5 button{min-height:54px}
+.plan{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-bottom:8px;background:var(--card2)}.plan .k{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid #46587d;display:grid;place-items:center;font-weight:700;font-size:15px}.plan .m{flex:1}.plan .m b{display:block}
+.plan.ok{background:transparent}.plan.ok .k{background:#15803d;border-color:#15803d}.plan.hot{background:#2f6fe0;color:#fff}.plan.hot .k{border-color:#fff}.plan.hot .mu{color:#e3ecff}
+.rank{display:flex;gap:4px;margin:10px 0 6px}.rank i{flex:1;height:8px;border-radius:4px;background:#0a101d}.rank i.on{background:#ffc53d}
+@media(max-height:660px){.q{min-height:70px}.pad button{min-height:54px}.pad.x5 button{min-height:46px}.slots{font-size:34px;min-height:46px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav"></nav>
+<script>
+{
+const DAY = 86400000;
+const INTERVALS = [0, 0, 1 * DAY, 3 * DAY, 7 * DAY, 21 * DAY]; // por caja 1..5
+const MASTER_BOX = 4;
+const THR_OPTIONS = [2000, 3000, 4000, 5000];
+const RULE_ORDER = [1, 10, 5, 2, 11, 9, 4, 3, 12];
+const INTRO_ORDER = [1, 10, 5, 2, 11, 3, 4, 9, 12];
+
+function allKeys() { const k = []; for (let a = 1; a <= 12; a++) for (let b = a; b <= 12; b++) k.push(a + "-" + b); return k; }
+const ALL = allKeys();
+function parseKey(k) { const p = k.split("-"); return [+p[0], +p[1]]; }
+function difficulty(k) {
+  const [a, b] = parseKey(k); let best = 9;
+  for (const x of [a, b]) { const i = INTRO_ORDER.indexOf(x); if (i >= 0 && i < best) best = i; }
+  return best;
+}
+const HARD = {
+  "6-6": "6×5 = 30, y 6 más → 36",
+  "6-7": "6×5 = 30, más 6×2 = 12 → 42",
+  "6-8": "5×8 = 40, y 8 más → 48",
+  "7-7": "7×5 = 35, más 7×2 = 14 → 49",
+  "7-8": "Secuencia 5-6-7-8 → 56 = 7×8",
+  "8-8": "Dobla 3 veces: 8 → 16 → 32 → 64"
+};
+function trick(k) {
+  const [a, b] = parseKey(k); const p = a * b;
+  if (HARD[k]) return HARD[k];
+  let f = null;
+  for (const x of RULE_ORDER) { if (a === x || b === x) { f = x; break; } }
+  const n = (a === f) ? b : a;
+  switch (f) {
+    case 1: return "Todo ×1 es el mismo número → " + p;
+    case 10: return "×10: añade un 0 → " + p;
+    case 5: return "×5: mitad de ×10. " + n + "×10 = " + (n * 10) + ", mitad → " + p;
+    case 2: return "×2: el doble de " + n + " → " + p;
+    case 11: return n <= 9 ? "×11 con un dígito: repite el dígito → " + p
+      : "×11: " + n + "×10 = " + (n * 10) + ", más " + n + " → " + p;
+    case 9: return (n >= 2 && n <= 10)
+      ? "×9: decenas = " + (n - 1) + ", unidades = " + (10 - n) + " (suman 9) → " + p
+      : "×9: " + n + "×10 − " + n + " = " + (n * 10) + " − " + n + " → " + p;
+    case 4: return "×4: doble del doble. " + n + " → " + (2 * n) + " → " + p;
+    case 3: return "×3: el doble y uno más. " + (2 * n) + " + " + n + " → " + p;
+    case 12: return "×12: ×10 y ×2. " + (10 * n) + " + " + (2 * n) + " → " + p;
+  }
+  return "";
+}
+function newFact() { return { box: 1, due: 0, seen: 0, ok: 0, bad: 0, fast: 0, last: 0, t: [] }; }
+function freshState() {
+  return { v: 1, facts: {}, days: {}, settings: { thr: 3000, tables: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }, updated: 0 };
+}
+function sanitize(o) {
+  if (!o || typeof o !== "object") return null;
+  const s = freshState(); const keys = new Set(ALL);
+  const n = (x, d) => (Number.isFinite(+x) ? +x : d);
+  if (o.facts && typeof o.facts === "object") {
+    for (const k of Object.keys(o.facts)) {
+      if (!keys.has(k)) continue; const f = o.facts[k] || {};
+      s.facts[k] = {
+        box: Math.min(5, Math.max(1, Math.round(n(f.box, 1)))), due: n(f.due, 0),
+        seen: Math.max(0, Math.round(n(f.seen, 0))), ok: Math.max(0, Math.round(n(f.ok, 0))),
+        bad: Math.max(0, Math.round(n(f.bad, 0))), fast: Math.max(0, Math.round(n(f.fast, 0))),
+        last: n(f.last, 0),
+        t: Array.isArray(f.t) ? f.t.slice(-5).map(x => n(x, 0)).filter(x => x > 0) : []
+      };
+    }
+  }
+  if (o.days && typeof o.days === "object") {
+    for (const k of Object.keys(o.days)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(k)) continue; const d = o.days[k] || {};
+      s.days[k] = { n: Math.max(0, Math.round(n(d.n, 0))), ok: Math.max(0, Math.round(n(d.ok, 0))), ms: Math.max(0, n(d.ms, 0)) };
+      if (Number.isFinite(d.fa)) s.days[k].fa = Math.max(0, Math.round(d.fa));
+      if (Number.isFinite(d.m)) s.days[k].m = Math.min(78, Math.max(0, Math.round(d.m)));
+    }
+  }
+  if (o.settings) {
+    if (THR_OPTIONS.indexOf(+o.settings.thr) >= 0) s.settings.thr = +o.settings.thr;
+    if (Array.isArray(o.settings.tables)) {
+      const t = [...new Set(o.settings.tables.map(Number).filter(x => x >= 1 && x <= 12 && Number.isInteger(x)))];
+      if (t.length) s.settings.tables = t.sort((x, y) => x - y);
+    }
+  }
+  s.updated = n(o.updated, 0);
+  return s;
+}
+let S = freshState();
+let sess = null;
+
+function dayKey(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function streak() {
+  const d = new Date(); let n = 0;
+  if (!(S.days[dayKey(d)] && S.days[dayKey(d)].n > 0)) d.setDate(d.getDate() - 1);
+  while (S.days[dayKey(d)] && S.days[dayKey(d)].n > 0) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function median(arr) {
+  if (!arr.length) return 0; const s = arr.slice().sort((x, y) => x - y); const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+function isMastered(k) { const f = S.facts[k]; return !!(f && f.seen > 0 && f.box >= MASTER_BOX); }
+function masteredCount() { return ALL.filter(isMastered).length; }
+function includedKeys() {
+  const t = new Set(S.settings.tables);
+  const r = ALL.filter(k => { const [a, b] = parseKey(k); return t.has(a) || t.has(b); });
+  return r.length ? r : ALL.slice();
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function wpick(items) {
+  let tot = 0; for (const i of items) tot += i.w;
+  let r = Math.random() * tot;
+  for (const i of items) { r -= i.w; if (r <= 0) return i.k; }
+  return items[items.length - 1].k;
+}
+// Sesión de tablas: se preguntan todas. Mal => se repite hasta acertar. Lenta => hasta ser rápida (máx. 4).
+// Sesión corta: primero lo que toca repasar, luego nuevas (de fácil a difícil). Si no hay nada pendiente, refresca las más viejas.
+function dueFacts() { const now = Date.now(); return includedKeys().filter(k => S.facts[k] && S.facts[k].seen && S.facts[k].due <= now).sort((a, b) => S.facts[a].box - S.facts[b].box || S.facts[a].due - S.facts[b].due); }
+function newFacts() { return includedKeys().filter(k => !S.facts[k] || !S.facts[k].seen).sort((a, b) => difficulty(a) - difficulty(b)); }
+function shortQueue() {
+  const d = dueFacts().slice(0, 25), q = d.concat(newFacts().slice(0, Math.min(12, 25 - d.length)));
+  return q.length ? q : includedKeys().sort((a, b) => S.facts[a].last - S.facts[b].last).slice(0, 20);
+}
+function startSessionState(full) { const keys = shuffle(full ? includedKeys().slice() : shortQueue()); sess = { n: 0, queue: keys, total: keys.length, retry: [], tried: {}, done: {}, flag: {}, wrongN: {}, slowN: {}, log: [], curDue: true, masteredBefore: masteredCount() }; }
+function pickNext() {
+  sess.n++; const byAt = sess.retry.sort((a, b) => a.at - b.at); let key;
+  if (byAt.length && byAt[0].at <= sess.n) key = byAt.shift().key; else if (sess.queue.length) key = sess.queue.shift(); else if (byAt.length) key = byAt.shift().key; else return null;
+  const f = S.facts[key]; sess.curDue = !f || f.seen === 0 || f.due <= Date.now(); return key;
+}
+function record(k, correct, ms) {
+  const now = Date.now(), f = S.facts[k] || (S.facts[k] = newFact()), g = !correct ? "wrong" : ms <= S.settings.thr ? "fast" : "slow", first = !sess.tried[k];
+  f.seen++; f.last = now;
+  if (correct) { f.ok++; f.t.push(Math.min(Math.round(ms), 15000)); if (f.t.length > 5) f.t.shift(); if (g === "fast") f.fast++; } else f.bad++;
+  if (g === "wrong") { f.box = 1; f.due = now; } else if (first && sess.curDue) { if (g === "fast") { f.box = Math.min(5, f.box + 1); f.due = now + INTERVALS[f.box]; } else f.due = now; }
+  sess.tried[k] = true; if (g === "wrong") sess.flag[k] = "wrong"; else if (g === "slow" && !sess.flag[k]) sess.flag[k] = "slow";
+  if (g === "fast") sess.done[k] = true;
+  else if (g === "wrong") { const c = sess.wrongN[k] = (sess.wrongN[k] || 0) + 1; sess.retry.push({ key: k, at: sess.n + Math.min(c, 4) + 3 }); }
+  else { const c = sess.slowN[k] = (sess.slowN[k] || 0) + 1; if (c > 3) sess.done[k] = true; else sess.retry.push({ key: k, at: sess.n + 5 + 2 * c }); }
+  const dk = dayKey(new Date(now)), d = S.days[dk] || (S.days[dk] = { n: 0, ok: 0, ms: 0 }); d.n++; if (correct) { d.ok++; d.ms += Math.min(ms, 15000); } if (g === "fast") d.fa = (d.fa || 0) + 1; else d.fa = d.fa || 0; d.m = masteredCount();
+  sess.log.push({ k, g, ms: Math.round(ms) }); return g;
+}
+/* ===================== CURSO: habilidades y generadores ===================== */
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const r2 = x => Math.round(x * 100) / 100;
+function n(x) { x = r2(x); const p = String(Math.abs(x)).split("."); return (x < 0 ? "−" : "") + p[0].replace(/\B(?=(\d{3})+$)/g, ",") + (p[1] ? "." + p[1] : ""); }
+function mon(x) { x = r2(x); return "$" + (Number.isInteger(x) ? n(x) : n(Math.floor(x)) + "." + x.toFixed(2).split(".")[1]); }
+const places = x => { const o = []; let m = 1; while (x > 0) { const d = x % 10; if (d) o.unshift(d * m); x = Math.floor(x / 10); m *= 10; } return o; };
+function gen2(f, ok) { for (let i = 0; i < 500; i++) { const v = f(); if (ok(...v)) return v; } return f(); }
+
+function addSteps(a, b) {
+  if (b < 10 && a % 10 + b > 10 && a % 10) { const u = 10 - a % 10; return [`${n(a)} + ${u} = ${n(a + u)}`, `${n(a + u)} + ${b - u} = ${n(a + b)}`]; }
+  const o = []; let c = a; for (const p of places(b)) { o.push(`${n(c)} + ${n(p)} = ${n(c + p)}`); c += p; } return o;
+}
+function subSteps(a, b) {
+  const u = a % 10;
+  if (b < 10 && b > u && u) return [`${n(a)} − ${u} = ${n(a - u)}`, `${n(a - u)} − ${b - u} = ${n(a - b)}`];
+  const o = []; let c = a; for (const p of places(b)) { o.push(`${n(c)} − ${n(p)} = ${n(c - p)}`); c -= p; } return o;
+}
+function mulSteps(a, b) {
+  if (a < 10 && b < 10) return [`${a} × ${b} = ${a * b}`];
+  const byB = b >= 10 && places(b).length > 1; const ps = byB ? places(b) : places(a); const k = byB ? a : b;
+  if (ps.length === 1) return [`${n(a)} × ${n(b)} = ${n(a * b)}`];
+  const o = []; let c = 0;
+  ps.forEach((p, i) => { o.push(byB ? `${n(k)} × ${n(p)} = ${n(k * p)}` : `${n(p)} × ${n(k)} = ${n(k * p)}`); if (i) o.push(`${n(c)} + ${n(k * p)} = ${n(c + k * p)}`); c += k * p; });
+  return o;
+}
+function divSteps(a, b) {
+  const q = a / b, ps = places(q);
+  if (q <= 12 || ps.length === 1) return [`${n(b)} × ${n(q)} = ${n(a)}`, `${n(a)} ÷ ${n(b)} = ${n(q)}`];
+  const o = ps.map(p => `${n(p * b)} ÷ ${n(b)} = ${n(p)}`); o.push(`${ps.map(n).join(" + ")} = ${n(q)}`); return o;
+}
+const add = (a, b, s) => ({ t: `${n(a)} + ${n(b)}`, a: n(a + b), s: s || addSteps(a, b), i: { t: `${n(a)} + ? = ${n(a + b)}`, a: n(b), s: [`${n(a + b)} − ${n(a)} = ${n(b)}`] } });
+const sub = (a, b, s) => ({ t: `${n(a)} − ${n(b)}`, a: n(a - b), s: s || subSteps(a, b), i: { t: `${n(a)} − ? = ${n(a - b)}`, a: n(b), s: [`${n(a)} − ${n(a - b)} = ${n(b)}`] } });
+const mul = (a, b, s) => ({ t: `${n(a)} × ${n(b)}`, a: n(a * b), s: s || mulSteps(a, b), i: { t: `${n(a)} × ? = ${n(a * b)}`, a: n(b), s: [`${n(a * b)} ÷ ${n(a)} = ${n(b)}`] } });
+const div = (a, b, s) => ({ t: `${n(a)} ÷ ${n(b)}`, a: n(a / b), s: s || divSteps(a, b), i: { t: `? ÷ ${n(b)} = ${n(a / b)}`, a: n(a), s: [`${n(a / b)} × ${n(b)} = ${n(a)}`] } });
+const pct = (p, x, s) => ({ t: `${p}% de ${n(x)}`, a: n(p * x / 100), s });
+const word = (t, a, s) => ({ t, a, s, w: 1 });
+function chain(arr) { let c = arr[0]; const s = []; for (let i = 1; i < arr.length; i++) { const v = arr[i]; s.push(`${n(c)} ${v < 0 ? "−" : "+"} ${n(Math.abs(v))} = ${n(c + v)}`); c += v; } return { t: arr.map((v, i) => i ? (v < 0 ? "− " : "+ ") + n(Math.abs(v)) : n(v)).join(" "), a: n(c), s, arr }; }
+function flash(arr) { const q = chain(arr); q.f = arr.map((v, i) => (v < 0 ? "−" : i ? "+" : "") + n(Math.abs(v))); return q; }
+// cadena de sumas y restas que nunca baja de 1
+function mixChain(k, lo, hi) { for (;;) { const a = [R(lo, hi)]; let c = a[0], neg = 0; for (let i = 1; i < k; i++) { let v = R(lo, hi); if (Math.random() < 0.5 && c - v > 0) { v = -v; neg++; } a.push(v); c += v; } if (neg) return a; } }
+// parte ÷ entero en % usando el 10%
+const pctSteps = (part, whole) => [`10% de ${n(whole)} = ${n(whole / 10)}`, `${n(part)} ÷ ${n(whole / 10)} = ${n(part * 10 / whole)}`, `${n(part * 10 / whole)} × 10 = ${n(part * 100 / whole)}`];
+const COSAS = ["una camisa", "unos tenis", "una mochila", "una licuadora", "unos audífonos", "una chamarra", "una lámpara"];
+const PROD = ["playeras", "gorras", "termos", "cargadores", "fundas", "libretas"];
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const frac = (a, b) => { const g = gcd(a, b); return `${a / g}/${b / g}`; };
+// mezcla de técnicas ya vistas: cada pregunta conserva su propio tiempo meta
+const mix = ids => () => { const k = SKILL[pick(ids)]; return Object.assign(k.gen(), { T: k.T }); };
+
+// [id, nombre, meta en segundos, niveles, técnica, generador]
+// niveles: A aprende · P práctica · R rápido · I al revés · C a ciegas
+const TRACKS = [
+{ id: "S", name: "Sumas", op: "+", units: [
+ { id: "S1", name: "Cimientos", sk: [
+  ["s1a", "Sumar 1, 2 y 3", 1.8, "APR", "Parte del número grande y avanza. 2 + 7 es lo mismo que 7 + 2: siempre empieza por el mayor.", () => add(R(3, 9), R(1, 3))],
+  ["s1b", "Parejas de 10", 1.8, "APR", "1-9, 2-8, 3-7, 4-6, 5-5. Estas cinco parejas son la base de todo lo demás. Deben salir sin pensar.", () => { const a = R(1, 9); return { t: `${a} + ? = 10`, a: n(10 - a), s: [`10 − ${a} = ${10 - a}`] }; }],
+  ["s1c", "Dobles", 1.8, "APR", "Un número más él mismo. Memorízalos: sirven de ancla para los casi dobles.", () => { const a = R(2, 12); return add(a, a, [`2 × ${a} = ${2 * a}`]); }],
+  ["s1d", "Casi dobles", 2, "APRI", "Si los números son vecinos, usa el doble del menor y súmale 1. 6 + 7 = doble de 6, más 1.", () => { const a = R(2, 9); const s = [`${a} + ${a} = ${2 * a}`, `${2 * a} + 1 = ${2 * a + 1}`]; return Math.random() < .5 ? add(a, a + 1, s) : add(a + 1, a, s); }],
+  ["s1e", "Sumar 9 y 8", 2, "APRI", "Sumar 9 es sumar 10 y quitar 1. Sumar 8 es sumar 10 y quitar 2.", () => { const a = R(3, 9), b = pick([9, 8]); return add(a, b, [`${a} + 10 = ${a + 10}`, `${a + 10} − ${10 - b} = ${a + b}`]); }],
+  ["s1f", "Pasar por el 10", 2, "APRI", "Completa el 10 con el primer número y suma lo que sobró. 7 + 5: 7 + 3 = 10, y sobran 2.", () => { const [a, b] = gen2(() => [R(3, 9), R(3, 9)], (a, b) => a + b > 10); return add(a, b); }] ] },
+ { id: "S2", name: "Decenas", sk: [
+  ["s2a", "Decenas con decenas", 2.2, "APRI", "40 + 30 es 4 + 3 con un cero. Piensa en decenas, no en unidades.", () => add(R(1, 9) * 10, R(1, 9) * 10, null)],
+  ["s2b", "Dos dígitos + uno", 2.4, "APR", "Si las unidades no pasan de 10, la decena no se toca. Solo cambia el último dígito.", () => { const [a, b] = gen2(() => [R(11, 98), R(1, 8)], (a, b) => a % 10 && a % 10 + b < 10); return add(a, b); }],
+  ["s2c", "Cruzar la decena", 2.8, "APRI", "Completa la decena siguiente y suma lo que sobró. 47 + 5: 47 + 3 = 50, y sobran 2.", () => { const [a, b] = gen2(() => [R(14, 89), R(3, 9)], (a, b) => a % 10 + b > 10); return add(a, b); }],
+  ["s2d", "Sumar decenas completas", 2.6, "APRI", "Las unidades no cambian. En 43 + 30 solo se mueve el 4: queda 73.", () => { const a = R(11, 59); return add(a, R(1, Math.floor((99 - a) / 10)) * 10); }],
+  ["s2e", "Parejas de 100", 3, "APR", "Las decenas suman 9 y las unidades suman 10. Para 65: 6 + 3 = 9 y 5 + 5 = 10, así que es 35.", () => { const a = R(11, 99); return { t: `${a} + ? = 100`, a: n(100 - a), s: a % 10 ? [`${a} + ${10 - a % 10} = ${a + 10 - a % 10}`, `100 − ${a + 10 - a % 10} = ${90 - a + a % 10}`, `${90 - a + a % 10} + ${10 - a % 10} = ${100 - a}`] : [`100 − ${a} = ${100 - a}`] }; }] ] },
+ { id: "S3", name: "Dos dígitos más dos dígitos", sk: [
+  ["s3a", "Sin llevar", 3.5, "APRI", "Olvida la suma de la escuela, de derecha a izquierda. En la mente se suma de izquierda a derecha: primero decenas, luego unidades.", () => { const [a, b] = gen2(() => [R(11, 88), R(11, 88)], (a, b) => a % 10 + b % 10 < 10 && a + b < 100 && b % 10); return add(a, b); }],
+  ["s3b", "Llevando", 4, "APRIC", "Suma primero las decenas del segundo número y después sus unidades. 47 + 38: 47 + 30 = 77, 77 + 8 = 85.", () => { const [a, b] = gen2(() => [R(12, 79), R(12, 79)], (a, b) => a % 10 + b % 10 >= 10 && a + b < 100); return add(a, b); }],
+  ["s3c", "Pasar de 100", 4.5, "APRIC", "Igual que antes, pero al sumar decenas cruzas el 100. 78 + 56: 78 + 50 = 128, 128 + 6 = 134.", () => { const [a, b] = gen2(() => [R(25, 99), R(25, 99)], (a, b) => a + b > 100 && b % 10); return add(a, b); }],
+  ["s3d", "Compensar: +19, +29, +38…", 3.6, "APRIC", "Si termina en 8 o 9, redondea hacia arriba y quita lo que sobra. 47 + 29 = 47 + 30 − 1.", () => { const a = R(12, 89), t = R(2, 9) * 10, d = R(1, 2), b = t - d; return add(a, b, [`${a} + ${t} = ${a + t}`, `${a + t} − ${d} = ${a + b}`]); }],
+  ["s3e", "Todas las de dos dígitos", 4, "PRIC", "Ya tienes tres técnicas: izquierda a derecha, cruzar y compensar. Elige la más corta para cada una.", () => add(R(11, 99), R(11, 99))] ] },
+ { id: "S4", name: "Tres dígitos", sk: [
+  ["s4a", "Centenas y medias centenas", 3, "APRI", "Quita los ceros en tu mente: 450 + 200 es 45 + 20 decenas.", () => add(R(2, 18) * 50, R(1, 9) * 50)],
+  ["s4b", "Tres dígitos + decenas", 3.6, "APR", "Trabaja solo con las decenas. 347 + 60: 34 + 6 = 40 decenas, y las 7 unidades no cambian.", () => add(R(111, 899), R(1, 9) * 10)],
+  ["s4c", "Tres dígitos + dos dígitos", 5, "APRIC", "Primero decenas, luego unidades. Mantén en la mente solo el resultado parcial, no la operación.", () => add(R(111, 899), R(12, 99))],
+  ["s4d", "Tres + tres, sin llevar", 5, "APR", "Centenas, decenas, unidades, en ese orden. Ve diciendo el parcial: 342 + 256 → 542, 592, 598.", () => { const [a, b] = gen2(() => [R(111, 888), R(111, 888)], (a, b) => a % 10 + b % 10 < 10 && a % 100 + b % 100 < 100 && a + b < 1000 && b % 10 && Math.floor(b / 10) % 10); return add(a, b); }],
+  ["s4e", "Tres + tres, llevando", 7, "APRIC", "Es la misma ruta, pero algún parcial cruza la centena. No te detengas a llevar: suma sobre el parcial.", () => { const [a, b] = gen2(() => [R(125, 899), R(125, 899)], (a, b) => a % 10 + b % 10 >= 10); return add(a, b); }],
+  ["s4f", "Compensar con 98, 199, 297…", 4.5, "APRIC", "Redondea a la centena y corrige. 356 + 198 = 356 + 200 − 2.", () => { const a = R(120, 799), t = R(1, 6) * 100, d = R(1, 4), b = t - d; return add(a, b, [`${a} + ${t} = ${a + t}`, `${n(a + t)} − ${d} = ${n(a + b)}`]); }] ] },
+ { id: "S5", name: "Cadenas y destello", sk: [
+  ["s5a", "Tres números buscando el 10", 3.5, "APRC", "No sumes en orden: busca primero la pareja que da 10 y agrega el que sobra.", () => { const x = R(1, 9), y = R(2, 9), a = shuffle([x, 10 - x, y]); const q = chain(a); q.s = [`${x} + ${10 - x} = 10`, `10 + ${y} = ${10 + y}`]; return q; }],
+  ["s5b", "Cinco números de un dígito", 6, "APR", "Junta parejas de 10 donde las veas. El resto súmalo sobre el parcial, sin repetir los números en tu cabeza.", () => chain([0, 0, 0, 0, 0].map(() => R(2, 9)))],
+  ["s5c", "Tres números de dos dígitos", 8, "APR", "Encadena: el resultado de la primera suma es el inicio de la segunda.", () => chain([R(11, 69), R(11, 69), R(11, 69)])],
+  ["s5d", "Cinco números de dos dígitos", 14, "APR", "Aquí se entrena la memoria de trabajo. Di solo el parcial: 34… 61… 80… 125…", () => chain([0, 0, 0, 0, 0].map(() => R(11, 79)))],
+  ["s5e", "Destello: un dígito", 2.5, "APR", "Los números aparecen uno por uno y desaparecen. Suma cada uno al parcial en cuanto salga. Así entrenan los campeones de cálculo.", () => flash([0, 0, 0, 0, 0].map(() => R(1, 9)))],
+  ["s5f", "Destello: dos dígitos", 3, "APR", "Igual que antes con números de dos dígitos. Si te pierdes, no te detengas: termina y vuelve a intentar.", () => Object.assign(flash([0, 0, 0, 0].map(() => R(11, 59))), { fs: 1.7 })] ] },
+ { id: "S6", name: "Cantidades grandes y dinero", sk: [
+  ["s6a", "Miles redondos", 4, "APRI", "Lee en miles y cientos: 3,400 + 2,800 es 34 + 28 cientos.", () => add(R(11, 89) * 100, R(11, 89) * 100)],
+  ["s6b", "Cuatro dígitos + tres", 8, "APR", "Centenas, decenas, unidades. Los miles casi nunca cambian: déjalos anclados.", () => add(R(1100, 8900), R(120, 990))],
+  ["s6c", "Cuatro + cuatro dígitos", 11, "APR", "Miles, centenas, decenas, unidades. Parte el número en dos bloques: 47|35 + 28|46.", () => add(R(1100, 8900), R(1100, 8900))],
+  ["s6d", "Precios con centavos", 7, "APR", "Suma los pesos y aparte los centavos. Si los centavos pasan de 100, agrega un peso.", () => { const c = [25, 50, 75], a = R(11, 89), b = R(11, 89), x = pick(c), y = pick(c); const s = [`${a} + ${b} = ${a + b}`, `${n(x / 100)} + ${n(y / 100)} = ${n((x + y) / 100)}`, `${n(a + b)} + ${n((x + y) / 100)} = ${n(a + b + (x + y) / 100)}`]; return { t: `${mon(a + x / 100)} + ${mon(b + y / 100)}`, a: mon(a + b + (x + y) / 100), s }; }],
+  ["s6e", "El total del ticket", 10, "APR", "Redondea cada precio al peso, suma y corrige los centavos al final. $19.90 cuenta como 20 menos 10 centavos.", () => { const p = [R(2, 9) * 10, R(2, 9) * 10, R(2, 14) * 10], t = p[0] + p[1] + p[2]; return word(`Compras tres cosas: ${p.map(x => mon(x - .1)).join(", ")}. ¿Cuánto es en total?`, mon(t - .3), [`${p.join(" + ")} = ${t}`, `3 × 0.1 = 0.3`, `${t} − 0.3 = ${n(t - .3)}`]); }] ] } ] },
+
+{ id: "R", name: "Restas", op: "−", units: [
+ { id: "R1", name: "Cimientos", sk: [
+  ["r1a", "Restar 1, 2 y 3", 1.8, "APR", "Cuenta hacia atrás desde el número grande.", () => sub(R(4, 12), R(1, 3))],
+  ["r1b", "Restar desde 10", 1.8, "APR", "Son las parejas de 10 al revés. 10 − 7 = 3 porque 7 + 3 = 10.", () => sub(10, R(1, 9))],
+  ["r1c", "Dentro del 10", 1.8, "APRI", "Piensa en suma: 9 − 6 es ¿cuánto le falta al 6 para llegar a 9?", () => { const a = R(5, 9); return sub(a, R(2, a - 1)); }],
+  ["r1d", "Bajar pasando por el 10", 2.2, "APRI", "Baja hasta el 10 y quita lo que falta. 13 − 5: 13 − 3 = 10, 10 − 2 = 8.", () => { const [a, b] = gen2(() => [R(11, 18), R(2, 9)], (a, b) => b > a % 10); return sub(a, b); }],
+  ["r1e", "Restar 9 y 8", 2.2, "APRI", "Restar 9 es quitar 10 y devolver 1. Restar 8 es quitar 10 y devolver 2.", () => { const b = pick([9, 8]), a = R(b + 2, 17); return sub(a, b, [`${a} − 10 = ${a - 10}`, `${a - 10} + ${10 - b} = ${a - b}`].map(x => x)); }] ] },
+ { id: "R2", name: "Decenas", sk: [
+  ["r2a", "Decenas menos decenas", 2.2, "APRI", "80 − 30 es 8 − 3 con un cero.", () => { const a = R(3, 15); return sub(a * 10, R(1, Math.min(9, a - 1)) * 10); }],
+  ["r2b", "Dos dígitos − uno", 2.4, "APR", "Si alcanza en las unidades, la decena no se toca.", () => { const [a, b] = gen2(() => [R(12, 99), R(1, 8)], (a, b) => a % 10 > b); return sub(a, b); }],
+  ["r2c", "Bajar de decena", 2.8, "APRI", "Baja a la decena cerrada y quita lo que falta. 43 − 7: 43 − 3 = 40, 40 − 4 = 36.", () => { const [a, b] = gen2(() => [R(21, 98), R(2, 9)], (a, b) => a % 10 && b > a % 10); return sub(a, b); }],
+  ["r2d", "Restar decenas completas", 2.6, "APRI", "Las unidades no cambian. 78 − 30: solo se mueve el 7.", () => { const a = R(31, 99); return sub(a, R(1, Math.floor(a / 10) - 1) * 10); }],
+  ["r2e", "Restar desde 100", 3, "APRC", "Decenas a 9, unidades a 10. 100 − 37: 9 − 3 = 6 y 10 − 7 = 3, son 63.", () => { const b = R(11, 89), u = b % 10; return sub(100, b, u ? [`90 − ${b - u} = ${90 - b + u}`, `10 − ${u} = ${10 - u}`, `${90 - b + u} + ${10 - u} = ${100 - b}`] : null); }] ] },
+ { id: "R3", name: "Dos dígitos menos dos dígitos", sk: [
+  ["r3a", "Sin prestar", 3.5, "APRI", "De izquierda a derecha: quita decenas y luego unidades.", () => { const [a, b] = gen2(() => [R(25, 99), R(11, 88)], (a, b) => a > b + 9 && a % 10 >= b % 10 && b % 10); return sub(a, b); }],
+  ["r3b", "Prestando", 4.5, "APRIC", "En la mente no se presta: se baja en dos pasos. 82 − 47: 82 − 40 = 42, 42 − 7 = 35.", () => { const [a, b] = gen2(() => [R(31, 98), R(12, 89)], (a, b) => a > b + 9 && a % 10 < b % 10); return sub(a, b); }],
+  ["r3c", "Compensar: −19, −29, −38…", 3.6, "APRIC", "Quita de más y devuelve. 73 − 29 = 73 − 30 + 1.", () => { const t = R(2, 7) * 10, d = R(1, 2), b = t - d, a = R(t + 3, 99); return sub(a, b, [`${a} − ${t} = ${a - t}`, `${a - t} + ${d} = ${a - b}`]); }],
+  ["r3d", "Contar hacia arriba", 3.2, "APRC", "Si están cerca, no restes: sube del menor al mayor. 83 − 78: de 78 a 80 van 2, de 80 a 83 van 3. Total 5.", () => { const [a, b] = gen2(() => { const b = R(16, 89); return [b + R(4, 14), b]; }, (a, b) => b % 10 > 5 && a > Math.ceil(b / 10) * 10); const m = Math.ceil(b / 10) * 10; return sub(a, b, [`${m} − ${b} = ${m - b}`, `${a} − ${m} = ${a - m}`, `${m - b} + ${a - m} = ${a - b}`]); }],
+  ["r3e", "Todas las de dos dígitos", 4.2, "PRIC", "Antes de calcular mira el segundo número: ¿termina en 8 o 9? Compensa. ¿Está cerca? Sube. Si no, baja en dos pasos.", () => { const [a, b] = gen2(() => [R(21, 99), R(11, 89)], (a, b) => a > b + 2); return sub(a, b); }] ] },
+ { id: "R4", name: "Tres dígitos", sk: [
+  ["r4a", "Centenas y medias centenas", 3, "APRI", "850 − 300 es 85 − 30 decenas.", () => { const b = R(1, 12); return sub(R(b + 2, 19) * 50, b * 50); }],
+  ["r4b", "Tres dígitos − dos dígitos", 5, "APRIC", "Decenas primero, unidades después. Si cruzas la centena, baja hasta ella y sigue.", () => sub(R(150, 950), R(12, 99))],
+  ["r4c", "Tres − tres, sin prestar", 5, "APR", "Centenas, decenas, unidades. 768 − 435 → 368, 338, 333.", () => { const [a, b] = gen2(() => [R(222, 999), R(111, 888)], (a, b) => a - b > 99 && a % 10 >= b % 10 && a % 100 >= b % 100 && b % 10 && Math.floor(b / 10) % 10); return sub(a, b); }],
+  ["r4d", "Tres − tres, prestando", 7.5, "APRIC", "Misma ruta. Solo recuerda el parcial y sigue bajando.", () => { const [a, b] = gen2(() => [R(300, 999), R(120, 880)], (a, b) => a - b > 60 && a % 10 < b % 10); return sub(a, b); }],
+  ["r4e", "Compensar con 98, 199, 297…", 4.5, "APRIC", "Quita la centena completa y devuelve. 624 − 198 = 624 − 200 + 2.", () => { const t = R(1, 5) * 100, d = R(1, 4), a = R(t + 110, 990); return sub(a, t - d, [`${a} − ${t} = ${a - t}`, `${a - t} + ${d} = ${a - t + d}`]); }],
+  ["r4f", "Restar desde 1,000", 4.5, "APRC", "Cada dígito a 9 y el último a 10. 1,000 − 364: 9−3 = 6, 9−6 = 3, 10−4 = 6. Son 636.", () => { const [b] = gen2(() => [R(112, 899)], b => b % 10); return sub(1000, b, [`999 − ${b} = ${999 - b}`, `${999 - b} + 1 = ${1000 - b}`]); }] ] },
+ { id: "R5", name: "Cambio, cantidades y mezcla", sk: [
+  ["r5a", "Dar el cambio", 6, "APR", "Sube desde el precio hasta el billete. $137 a $200: 3 para 140, 60 para 200. Son 63.", () => { const b = pick([50, 100, 200, 500]), p = R(Math.floor(b * .2) + 1, b - 4), m = Math.ceil(p / 10) * 10; return word(`La cuenta es de ${mon(p)} y pagas con ${mon(b)}. ¿Cuánto te dan de cambio?`, mon(b - p), m === p ? [`${b} − ${p} = ${b - p}`] : [`${m} − ${p} = ${m - p}`, `${b} − ${m} = ${b - m}`, `${m - p} + ${b - m} = ${b - p}`]); }],
+  ["r5b", "Cuatro dígitos − tres", 8, "APR", "Centenas, decenas, unidades, siempre sobre el parcial.", () => sub(R(1200, 9500), R(120, 990))],
+  ["r5c", "Cuatro − cuatro dígitos", 11, "APR", "Miles, centenas, decenas, unidades. Si el segundo está cerca de un millar, compensa.", () => { const b = R(1100, 7800); return sub(R(b + 300, 9900), b); }],
+  ["r5d", "Restar con centavos", 8, "APR", "Sube del precio al siguiente peso y luego al total.", () => { const p = R(11, 89), c = pick([25, 50, 75]), b = pick([100, 200]); return { t: `${mon(b)} − ${mon(p + c / 100)}`, a: mon(b - p - c / 100), s: [`${p + 1} − ${n(p + c / 100)} = ${n(1 - c / 100)}`, `${b} − ${p + 1} = ${b - p - 1}`, `${b - p - 1} + ${n(1 - c / 100)} = ${n(b - p - c / 100)}`] }; }],
+  ["r5e", "Cadena de sumas y restas", 9, "APR", "Ve en orden y di solo el parcial. Si dos números se cancelan, quítalos juntos.", () => chain(mixChain(4, 11, 60))],
+  ["r5f", "Destello: sumas y restas", 3, "APR", "Aparecen uno por uno, algunos con signo menos. Actualiza el parcial y suelta el número.", () => Object.assign(flash(mixChain(5, 2, 20)), { fs: 1.4 })] ] } ] },
+
+{ id: "M", name: "Multiplicar", op: "×", units: [
+ { id: "M1", name: "De las tablas a cantidades", sk: [
+  ["m1a", "Por 10, 100 y 1,000", 2.5, "APR", "Agrega tantos ceros como tenga el segundo número.", () => { const a = R(3, 99), b = pick([10, 100, 1000]); return mul(a, b, [`${a} × ${n(b)} = ${n(a * b)}`]); }],
+  ["m1b", "Decenas por un dígito", 2.8, "APRI", "Usa la tabla y agrega el cero. 30 × 4: 3 × 4 = 12, son 120.", () => { const a = R(2, 9), b = R(2, 9); return mul(a * 10, b, [`${a} × ${b} = ${a * b}`, `${a * b} × 10 = ${a * b * 10}`]); }],
+  ["m1c", "Decenas por decenas", 3.2, "APR", "Tabla y dos ceros. 30 × 40: 12 y dos ceros, 1,200.", () => { const a = R(2, 9), b = R(2, 9); return mul(a * 10, b * 10, [`${a} × ${b} = ${a * b}`, `${a * b} × 100 = ${n(a * b * 100)}`]); }],
+  ["m1d", "Dos dígitos × 2, 3, 4 y 5", 4.5, "APRI", "Multiplica las decenas, luego las unidades, y suma. Siempre primero lo grande.", () => { const [a] = gen2(() => [R(12, 59)], a => a % 10); return mul(a, R(2, 5)); }],
+  ["m1e", "Dos dígitos × 6, 7, 8 y 9", 6, "APRIC", "47 × 8: 40 × 8 = 320, 7 × 8 = 56, total 376. Guarda el 320 y suma encima.", () => { const [a] = gen2(() => [R(13, 98)], a => a % 10); return mul(a, R(6, 9)); }] ] },
+ { id: "M2", name: "Atajos", sk: [
+  ["m2a", "Duplicar", 3.2, "APRC", "Dobla de izquierda a derecha: 78 → 140 + 16 = 156.", () => { const [a] = gen2(() => [Math.random() < .6 ? R(16, 99) : R(105, 450)], a => a % 10); return mul(a, 2); }],
+  ["m2b", "Por 4 y por 8", 5, "APRC", "Por 4 es doblar dos veces. Por 8, tres veces.", () => { const a = R(13, 65), b = pick([4, 8]); const s = [`${a} × 2 = ${2 * a}`, `${2 * a} × 2 = ${4 * a}`]; if (b === 8) s.push(`${4 * a} × 2 = ${8 * a}`); return mul(a, b, s); }],
+  ["m2c", "Por 5", 3.8, "APRC", "Por 10 y a la mitad. 46 × 5: la mitad de 460 es 230.", () => { const a = R(12, 98); return mul(a, 5, [`${a} × 10 = ${a * 10}`, `${a * 10} ÷ 2 = ${a * 5}`]); }],
+  ["m2d", "Por 9", 4.5, "APRC", "Por 10 menos una vez. 36 × 9 = 360 − 36.", () => { const a = R(12, 89); return mul(a, 9, [`${a} × 10 = ${a * 10}`, `${a * 10} − ${a} = ${a * 9}`]); }],
+  ["m2e", "Por 11", 3.5, "APRC", "Suma los dos dígitos y ponlos en medio. 43 × 11: 4, 7, 3 → 473. Si la suma pasa de 9, lleva uno a la izquierda.", () => { const a = R(12, 98); return mul(a, 11, [`${a} × 10 = ${a * 10}`, `${a * 10} + ${a} = ${n(a * 11)}`]); }],
+  ["m2f", "Por 25 y por 50", 5, "APRC", "Por 50: mitad y dos ceros. Por 25: cuarta parte y dos ceros. 36 × 25: 9 y dos ceros, 900.", () => { const b = pick([25, 50]), k = b === 25 ? 4 : 2, a = R(3, 22) * k; return mul(a, b, [`${a} ÷ ${k} = ${a / k}`, `${a / k} × 100 = ${n(a * b)}`]); }],
+  ["m2g", "Por 15", 5, "APRC", "Por 10 más la mitad de eso. 24 × 15 = 240 + 120.", () => { const a = R(6, 40) * 2; return mul(a, 15, [`${a} × 10 = ${a * 10}`, `${a * 10} ÷ 2 = ${a * 5}`, `${a * 10} + ${a * 5} = ${n(a * 15)}`]); }] ] },
+ { id: "M3", name: "Dos por dos dígitos", sk: [
+  ["m3a", "Tres dígitos redondos × uno", 5, "APR", "250 × 6: 25 × 6 = 150 y un cero.", () => { const [a] = gen2(() => [R(11, 95)], a => a % 10), b = R(3, 9); return mul(a * 10, b); }],
+  ["m3b", "Tres dígitos × uno", 9, "APR", "Centenas, decenas, unidades, sumando sobre el parcial.", () => { const [a] = gen2(() => [R(112, 899)], a => a % 10 && Math.floor(a / 10) % 10); return mul(a, R(3, 9)); }],
+  ["m3c", "Por 12, 13 y 14", 7, "APRC", "Por 10 y luego por lo que sobra. 34 × 12 = 340 + 68.", () => mul(R(12, 75), R(12, 14))],
+  ["m3d", "Cuadrados que terminan en 5", 4, "APRC", "Primer dígito por el siguiente, y pega 25. 65²: 6 × 7 = 42 → 4,225.", () => { const d = R(1, 9), a = d * 10 + 5; return mul(a, a, [`${d} × ${d + 1} = ${d * (d + 1)}`, `${n(d * (d + 1) * 100)} + 25 = ${n(a * a)}`]); }],
+  ["m3e", "Cuadrados del 11 al 30", 6, "APRC", "Aléjate a la decena por un lado y compensa por el otro. 23²: 20 × 26 = 520, más 3² = 529.", () => { const [a] = gen2(() => [R(11, 30)], a => a % 10), u = a % 10, d = u <= 5 ? u : 10 - u; return mul(a, a, [`${a - d} × ${a + d} = ${n((a - d) * (a + d))}`, `${d} × ${d} = ${d * d}`, `${n((a - d) * (a + d))} + ${d * d} = ${n(a * a)}`]); }],
+  ["m3f", "Casi redondos: ×19, ×21, ×29…", 7, "APRC", "Redondea y corrige una vez el número. 34 × 19 = 34 × 20 − 34.", () => { const a = R(12, 65), t = R(2, 6) * 10, d = pick([1, -1]); return mul(a, t + d, [`${a} × ${t} = ${n(a * t)}`, `${n(a * t)} ${d > 0 ? "+" : "−"} ${a} = ${n(a * (t + d))}`]); }],
+  ["m3g", "Cerca de 100", 6, "APRC", "¿Cuánto le falta a cada uno para 100? 97 × 96: faltan 3 y 4. 97 − 4 = 93 y 3 × 4 = 12 → 9,312.", () => { const x = R(2, 9), y = R(2, 9), a = 100 - x, b = 100 - y; return mul(a, b, [`${a} − ${y} = ${a - y}`, `${x} × ${y} = ${x * y}`, `${n((a - y) * 100)} + ${x * y} = ${n(a * b)}`]); }],
+  ["m3h", "Dos × dos dígitos, cualquiera", 13, "APRC", "Multiplica por las decenas, luego por las unidades, y suma. Elige como segundo el número más fácil de partir.", () => { const [a, b] = gen2(() => [R(13, 89), R(13, 79)], (a, b) => a % 10 && b % 10); return mul(a, b); }] ] },
+ { id: "M4", name: "Cantidades de la vida real", sk: [
+  ["m4a", "Mitad y doble", 6, "APRC", "Saca la mitad de uno y dobla el otro. 16 × 35 = 8 × 70 = 560.", () => { const a = R(6, 24) * 2, b = pick([15, 25, 35, 45, 55]); return mul(a, b, [`${a} ÷ 2 = ${a / 2}`, `${b} × 2 = ${b * 2}`, `${a / 2} × ${b * 2} = ${n(a * b)}`]); }],
+  ["m4b", "Cuatro dígitos × uno", 12, "APR", "Parte en miles y el resto. 3,250 × 4 = 12,000 + 1,000.", () => mul(R(105, 899) * 10, R(3, 9))],
+  ["m4c", "Tres × dos dígitos redondos", 11, "APR", "240 × 15: 2,400 más su mitad. Aparta los ceros y ponlos al final.", () => mul(R(11, 49) * 10, pick([11, 12, 15, 20, 25, 30]))],
+  ["m4d", "Con decimales", 7, "APR", "Multiplica sin el punto y regrésalo. 4.5 × 6: 45 × 6 = 270 → 27.", () => { const [a] = gen2(() => [R(12, 98)], a => a % 10), b = R(3, 9); return mul(a / 10, b, [`${a} × ${b} = ${a * b}`, `${a * b} ÷ 10 = ${n(a * b / 10)}`]); }],
+  ["m4e", "Precio por cantidad", 11, "APR", "Decide cuál partir: suele ser más fácil partir la cantidad en 10 y lo que sobra.", () => { const q = R(6, 25), p = R(3, 19) * 5; return word(`Vendes ${q} ${pick(PROD)} a ${mon(p)} cada una. ¿Cuánto entra?`.replace(/(termos|cargadores) a (\$\d+) cada una/, "$1 a $2 cada uno"), mon(q * p), mulSteps(p, q)); }] ] },
+ { id: "M5", name: "Multiplicación de experto", sk: [
+  ["m5a", "Uno arriba, uno abajo: 47 × 53", 6, "APRC", "Si los dos están a la misma distancia de una decena, eleva la decena al cuadrado y resta la distancia al cuadrado. 47 × 53 = 50² − 3² = 2,500 − 9.", () => { const c = R(2, 9) * 10, d = R(1, 5), a = c - d, b = c + d; return mul(a, b, [`${c} × ${c} = ${n(c * c)}`, `${d} × ${d} = ${d * d}`, `${n(c * c)} − ${d * d} = ${n(a * b)}`]); }],
+  ["m5b", "Misma decena, unidades que suman 10", 5, "APRC", "43 × 47: decena por la siguiente, 4 × 5 = 20. Unidades, 3 × 7 = 21. Pégalos: 2,021.", () => { const d = R(1, 9), u = R(1, 9), a = d * 10 + u, b = d * 10 + 10 - u; return mul(a, b, [`${d} × ${d + 1} = ${d * (d + 1)}`, `${u} × ${10 - u} = ${u * (10 - u)}`, `${n(d * (d + 1) * 100)} + ${u * (10 - u)} = ${n(a * b)}`]); }],
+  ["m5c", "Un poco más de 100: 104 × 107", 6, "APRC", "Suma a uno lo que le sobra al otro y pega el producto de los sobrantes. 104 + 7 = 111 y 4 × 7 = 28: 11,128.", () => { const x = R(1, 12), y = R(2, 12), a = 100 + x, b = 100 + y; return mul(a, b, [`${a} + ${y} = ${a + y}`, `${x} × ${y} = ${x * y}`, `${n((a + y) * 100)} + ${x * y} = ${n(a * b)}`]); }],
+  ["m5d", "Cuadrados del 31 al 99", 9, "APRC", "Igual que con los chicos: aléjate a la decena, compensa y suma el cuadrado de la distancia. 68²: 70 × 66 = 4,620, más 2² = 4,624.", () => { const [a] = gen2(() => [R(31, 99)], a => a % 5), u = a % 10, d = u < 5 ? u : 10 - u; return mul(a, a, [`${a - d} × ${a + d} = ${n((a - d) * (a + d))}`, `${d} × ${d} = ${d * d}`, `${n((a - d) * (a + d))} + ${d * d} = ${n(a * a)}`]); }],
+  ["m5e", "Dos × dos en cruz", 13, "APR", "Sirve cuando no hay atajo. Decenas por decenas, luego los dos cruces juntos, luego unidades. Guardas un solo parcial.", () => { const [a, b] = gen2(() => [R(21, 98), R(21, 98)], (a, b) => a % 10 && b % 10), q = a % 10, p = a - q, w = b % 10, v = b - w; return mul(a, b, [`${p} × ${v} = ${n(p * v)}`, `${p} × ${w} = ${p * w}`, `${q} × ${v} = ${q * v}`, `${n(p * v)} + ${p * w} + ${q * v} = ${n(p * v + p * w + q * v)}`, `${q} × ${w} = ${q * w}`, `${n(p * v + p * w + q * v)} + ${q * w} = ${n(a * b)}`]); }],
+  ["m5f", "Tres × dos dígitos", 20, "APR", "Parte el de dos dígitos. Primero por las decenas, luego por las unidades. Repite el parcial en voz baja mientras calculas el segundo.", () => { const [a, b] = gen2(() => [R(112, 899), R(12, 79)], (a, b) => a % 10 && b % 10); return mul(a, b); }],
+  ["m5g", "Tres × tres dígitos", 40, "AP", "El reto grande. Tres productos parciales, de mayor a menor, sumando cada uno al anterior. Aquí manda la memoria, no la prisa.", () => { const [a, b] = gen2(() => [R(112, 699), R(112, 499)], (a, b) => a % 10 && b % 10); return mul(a, b); }] ] } ] },
+
+{ id: "D", name: "Dividir", op: "÷", units: [
+ { id: "D1", name: "Las tablas al revés", sk: [
+  ["d1a", "Entre 2, 5 y 10", 2.2, "APRI", "Dividir es preguntar: ¿por cuánto multiplico? 35 ÷ 5: ¿5 por cuánto da 35?", () => { const b = pick([2, 5, 10]); return div(b * R(2, 12), b); }],
+  ["d1b", "Entre 3, 4 y 6", 2.4, "APRI", "Busca el resultado en la tabla del divisor, sin recitarla desde el inicio.", () => { const b = pick([3, 4, 6]); return div(b * R(2, 12), b); }],
+  ["d1c", "Entre 7, 8 y 9", 2.6, "APRI", "Si dudas en una, es que esa multiplicación aún no sale sola. Repásala en Tablas.", () => { const b = pick([7, 8, 9]); return div(b * R(2, 12), b); }],
+  ["d1d", "Entre 11 y 12", 2.8, "APRI", "Entre 11: el dígito repetido. Entre 12: divide entre 2 y luego entre 6.", () => { const b = pick([11, 12]); return div(b * R(2, 12), b); }],
+  ["d1e", "Todas mezcladas", 2.5, "PRI", "Todas las tablas al revés. Aquí se ve qué está firme y qué no.", () => { const b = R(2, 12); return div(b * R(2, 12), b); }] ] },
+ { id: "D2", name: "Atajos", sk: [
+  ["d2a", "Entre 10, 100 y 1,000", 2.8, "APR", "Quita ceros o recorre el punto a la izquierda.", () => { const b = pick([10, 100, 1000]); return Math.random() < .6 ? (q => div(q * b, b, [`${n(q * b)} ÷ ${n(b)} = ${q}`]))(R(2, 99)) : (a => div(a, 10, [`${a} ÷ 10 = ${n(a / 10)}`]))(R(11, 99)); }],
+  ["d2b", "Sacar la mitad", 3.2, "APRC", "Parte por bloques. La mitad de 376: 150 de 300, 35 de 70, 3 de 6. Son 188.", () => { const a = (Math.random() < .5 ? R(13, 49) : R(55, 480)) * 2; return div(a, 2, places(a).length > 1 ? (() => { const p = places(a); return p.map(x => `${n(x)} ÷ 2 = ${n(x / 2)}`).concat([`${p.map(x => n(x / 2)).join(" + ")} = ${n(a / 2)}`]); })() : null); }],
+  ["d2c", "Entre 4 y entre 8", 4.5, "APRC", "Entre 4 es la mitad de la mitad. Entre 8, una mitad más.", () => { const b = pick([4, 8]), a = R(12, 65) * b; const s = [`${a} ÷ 2 = ${a / 2}`, `${a / 2} ÷ 2 = ${a / 4}`]; if (b === 8) s.push(`${a / 4} ÷ 2 = ${a / 8}`); return div(a, b, s); }],
+  ["d2d", "Entre 5", 4, "APRC", "Dobla y quita un cero. 235 ÷ 5: 470 → 47.", () => { const a = R(13, 98) * 5; return div(a, 5, [`${a} × 2 = ${a * 2}`, `${a * 2} ÷ 10 = ${a / 5}`]); }],
+  ["d2e", "Entre 25 y entre 50", 4.5, "APRC", "Entre 25: por 4 y quita dos ceros. Entre 50: dobla y quita dos ceros.", () => { const b = pick([25, 50]), k = 100 / b, a = R(3, 30) * b; return div(a, b, [`${n(a)} × ${k} = ${n(a * k)}`, `${n(a * k)} ÷ 100 = ${a / b}`]); }] ] },
+ { id: "D3", name: "Partir y repartir", sk: [
+  ["d3a", "Dos dígitos ÷ uno", 5, "APRC", "Aparta un pedazo fácil. 84 ÷ 6: 60 ÷ 6 = 10 y 24 ÷ 6 = 4. Son 14.", () => { const [b, q] = gen2(() => [R(2, 8), R(13, 49)], (b, q) => b * q < 100 && q % 10); return div(b * q, b); }],
+  ["d3b", "Tres dígitos ÷ uno", 7, "APRC", "Igual: 192 ÷ 8 es 160 ÷ 8 más 32 ÷ 8, o sea 20 + 4.", () => { const [b, q] = gen2(() => [R(3, 9), R(13, 99)], (b, q) => b * q > 99 && q % 10); return div(b * q, b); }],
+  ["d3c", "Con residuo, de las tablas", 4, "APR", "Busca el múltiplo más cercano por abajo y resta. 47 ÷ 6: 6 × 7 = 42, sobran 5. Escribe 7 y residuo 5.", () => { const b = R(3, 9), q = R(2, 9), r = R(1, b - 1); return { t: `${b * q + r} ÷ ${b}`, a: `${q} r ${r}`, s: [`${b} × ${q} = ${b * q}`, `${b * q + r} − ${b * q} = ${r}`] }; }],
+  ["d3d", "Con residuo, más grandes", 7.5, "APR", "Aparta primero las decenas del cociente. 95 ÷ 4: 80 son 20 veces, quedan 15: 3 veces y sobran 3.", () => { const b = R(3, 9), q = R(12, 39), r = R(1, b - 1); const t = Math.floor(q / 10) * 10; return { t: `${b * q + r} ÷ ${b}`, a: `${q} r ${r}`, s: [`${b} × ${t} = ${b * t}`, `${b * q + r} − ${b * t} = ${b * q + r - b * t}`].concat(q > t ? [`${b} × ${q - t} = ${b * (q - t)}`, `${b * q + r - b * t} − ${b * (q - t)} = ${r}`] : []) }; }],
+  ["d3e", "Entre decenas", 3.6, "APRI", "Quita un cero de cada lado. 480 ÷ 60 es 48 ÷ 6.", () => { const b = R(2, 9), q = R(3, 12); return div(b * q * 10, b * 10, [`${b * q} ÷ ${b} = ${q}`]); }] ] },
+ { id: "D4", name: "Divisiones de verdad", sk: [
+  ["d4a", "Entre 12 y entre 15", 7, "APR", "Entre 12: entre 2 y entre 6. Entre 15: entre 3 y entre 5.", () => { const b = pick([12, 15]), k = b === 12 ? 2 : 3, a = R(5, 40) * b; return div(a, b, [`${a} ÷ ${k} = ${a / k}`, `${a / k} ÷ ${b / k} = ${a / b}`]); }],
+  ["d4b", "Tres dígitos ÷ dos", 12, "APR", "Tantea por decenas: 782 ÷ 34, 34 × 20 = 680, faltan 102, que son 3 más. Total 23.", () => { const [b, q] = gen2(() => [R(13, 49), R(11, 45)], (b, q) => b * q < 1000 && b % 10 && q % 10); const t = Math.floor(q / 10) * 10; return div(b * q, b, [`${b} × ${t} = ${b * t}`, `${b * q} − ${b * t} = ${b * (q - t)}`, `${b * (q - t)} ÷ ${b} = ${q - t}`, `${t} + ${q - t} = ${q}`]); }],
+  ["d4c", "Con resultado decimal", 6, "APR", "Entre 2 sobra medio (.5). Entre 4 sobran cuartos (.25, .5, .75). Entre 5, dobla y divide entre 10.", () => { const b = pick([2, 4, 5]); const [a] = gen2(() => [R(11, 99)], a => a % b); const s = b === 2 ? [`${a - 1} ÷ 2 = ${(a - 1) / 2}`, `1 ÷ 2 = 0.5`, `${(a - 1) / 2} + 0.5 = ${n(a / 2)}`] : b === 4 ? [`${a} ÷ 2 = ${n(a / 2)}`, `${n(a / 2)} ÷ 2 = ${n(a / 4)}`] : [`${a} × 2 = ${a * 2}`, `${a * 2} ÷ 10 = ${n(a / 5)}`]; return div(a, b, s); }],
+  ["d4d", "Cuatro dígitos ÷ uno", 9, "APR", "Parte en bloques que se dividan solos: 2,436 ÷ 6 es 2,400 ÷ 6 más 36 ÷ 6.", () => { const [b, q] = gen2(() => [R(3, 9), R(112, 990)], (b, q) => b * q > 999); return div(b * q, b); }],
+  ["d4e", "Dividir la cuenta", 9, "APR", "Reparte primero una cantidad redonda y luego lo que sobra.", () => { const k = R(3, 8), q = R(35, 180); return word(`Son ${k} personas y la cuenta es de ${mon(k * q)}. ¿Cuánto pone cada una?`, mon(q), divSteps(k * q, k)); }] ] },
+ { id: "D5", name: "División de experto", sk: [
+  ["d5a", "Entre 0.5, 0.25, 0.2 y 0.1", 4, "APRC", "Entre medio es por 2. Entre un cuarto es por 4. Entre 0.2 es por 5. Entre 0.1 es por 10. El resultado siempre crece.", () => { const k = pick([2, 4, 5, 10]), a = R(3, 60); return div(a, 1 / k, [`${a} × ${k} = ${a * k}`]); }],
+  ["d5b", "Dobla los dos: entre 15, 35, 45 y 55", 7, "APRC", "Si doblas los dos números el resultado no cambia, y el divisor queda en decenas. 315 ÷ 45 = 630 ÷ 90 = 7.", () => { const b = pick([15, 35, 45, 55]), q = R(4, 30), a = b * q; return div(a, b, [`${n(a)} × 2 = ${n(a * 2)}`, `${b} × 2 = ${b * 2}`, `${n(a * 2)} ÷ ${b * 2} = ${q}`]); }],
+  ["d5c", "Cuatro dígitos ÷ dos", 17, "APR", "Tantea la decena del resultado, resta y tantea la unidad con lo que queda. Revisa el último dígito: te dice si vas bien.", () => { const [b, q] = gen2(() => [R(13, 89), R(21, 98)], (b, q) => b * q > 999 && b % 10 && q % 10), t = Math.floor(q / 10) * 10; return div(b * q, b, [`${b} × ${t} = ${n(b * t)}`, `${n(b * q)} − ${n(b * t)} = ${b * (q - t)}`, `${b * (q - t)} ÷ ${b} = ${q - t}`, `${t} + ${q - t} = ${q}`]); }],
+  ["d5d", "Raíz cuadrada exacta", 8, "APR", "Ubica entre qué decenas cae y usa el último dígito. √2,304: entre 40 y 50, termina en 4, así que es 42 o 48. Está cerca de 2,500: es 48.", () => { const [a] = gen2(() => [R(12, 99)], a => a % 10), t = Math.floor(a / 10) * 10; return { t: `√${n(a * a)}`, a: n(a), ng: 1, s: [`${t} × ${t} = ${n(t * t)}`, `${t + 10} × ${t + 10} = ${n((t + 10) * (t + 10))}`, `${a} × ${a} = ${n(a * a)}`] }; }],
+  ["d5e", "Raíz con un decimal", 10, "APR", "Toma el cuadrado de abajo. Lo que sobra, divídelo entre el doble de la raíz. √50: 7² = 49, sobra 1, 1 ÷ 14 es casi 0.1. Son 7.1.", () => { const [b, x] = gen2(() => [R(3, 12), R(1, 12)], (b, x) => { const e = Math.sqrt(b * b + x); return x <= b && (b + x / 2 / b).toFixed(1) === e.toFixed(1) && +e.toFixed(1) % 1; }), N = b * b + x; return { t: `√${N} con 1 decimal`, a: Math.sqrt(N).toFixed(1), s: [`${b} × ${b} = ${b * b}`, `${N} − ${b * b} = ${x}`, `${x} ÷ ${2 * b} = ${n(x / 2 / b)}`, `${b} + ${n(x / 2 / b)} = ${n(b + r2(x / 2 / b))}`] }; }] ] } ] },
+
+{ id: "F", name: "Fracciones y decimales", op: "½", units: [
+ { id: "F1", name: "Fracciones de todos los días", sk: [
+  ["f1a", "Mitad, tercio, cuarto, quinto…", 3.5, "APRC", "Un tercio es dividir entre 3, un cuarto entre 4. El número de abajo es el que divide.", () => { const d = pick([2, 3, 4, 5, 6, 8, 10]), q = R(3, 25); return { t: `1/${d} de ${d * q}`, a: n(q), s: [`${d * q} ÷ ${d} = ${q}`] }; }],
+  ["f1b", "Varias partes: 3/4 de 80", 5, "APRC", "Divide entre el de abajo y multiplica por el de arriba. 3/4 de 80: 80 ÷ 4 = 20, 20 × 3 = 60.", () => { const [a, d] = pick([[2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [5, 6], [3, 8], [5, 8], [7, 8], [3, 10], [7, 10]]), q = R(3, 20); return { t: `${a}/${d} de ${d * q}`, a: n(a * q), s: [`${d * q} ÷ ${d} = ${q}`, `${q} × ${a} = ${a * q}`] }; }],
+  ["f1c", "De fracción a porcentaje", 3.5, "APR", "Divide 100 entre el de abajo y multiplica por el de arriba. Memoriza 1/8 = 12.5%: de ahí salen 3/8, 5/8 y 7/8.", () => { const d = pick([2, 4, 4, 5, 5, 8, 8, 10, 20, 25]), [a] = gen2(() => [R(1, d - 1)], a => gcd(a, d) === 1); return { t: `${a}/${d} en %`, a: n(100 * a / d) + "%", s: [`100 ÷ ${d} = ${n(100 / d)}`].concat(a > 1 ? [`${n(100 / d)} × ${a} = ${n(100 * a / d)}`] : []) }; }],
+  ["f1d", "Simplificar fracciones", 5, "APR", "Busca el número más grande que divida a los dos. Si no lo ves, saca mitades o tercios hasta que ya no se pueda. Escribe primero el de arriba.", () => { const [a, b] = gen2(() => [R(1, 8), R(2, 9)], (a, b) => a < b && gcd(a, b) === 1), k = R(2, 9); return { t: `Simplifica ${a * k}/${b * k}`, a: `${a}/${b}`, s: [`${a * k} ÷ ${k} = ${a}`, `${b * k} ÷ ${k} = ${b}`] }; }] ] },
+ { id: "F2", name: "Operar con decimales y fracciones", sk: [
+  ["f2a", "Sumar y restar decimales", 5.5, "APR", "Alinea el punto en tu mente: enteros con enteros, décimos con décimos. 3.7 + 1.85: 4.7, y 0.85 más son 5.55.", () => { const [a, b] = gen2(() => [R(21, 99) / 10, R(105, 899) / 100], (a, b) => a - b > .3 && a % 1 && b % 1 > .04), w = Math.floor(b), f = r2(b - w), u = Math.random() < .5; return u ? add(a, b, [`${n(a)} + ${w} = ${n(a + w)}`, `${n(a + w)} + ${n(f)} = ${n(a + b)}`]) : sub(a, b, [`${n(a)} − ${w} = ${n(a - w)}`, `${n(a - w)} − ${n(f)} = ${n(a - b)}`]); }],
+  ["f2b", "Multiplicar decimales", 5, "APR", "Multiplica sin puntos y cuenta cuántos decimales había en total. 0.6 × 0.7: 42 con dos decimales, 0.42.", () => { const a = R(2, 9), b = R(2, 9); return Math.random() < .5 ? mul(a / 10, b / 10, [`${a} × ${b} = ${a * b}`, `${a * b} ÷ 100 = ${n(a * b / 100)}`]) : mul(a / 10, b * 10, [`${a} × ${b * 10} = ${a * b * 10}`, `${a * b * 10} ÷ 10 = ${a * b}`]); }],
+  ["f2c", "Sumar y restar fracciones", 9, "APR", "Llévalas al mismo número de abajo, opera los de arriba y simplifica. 1/2 + 1/3 = 3/6 + 2/6 = 5/6.", () => { const F = [2, 3, 4, 5, 6, 8, 10], [a, b, c, d] = gen2(() => { const b = pick(F), d = pick(F); return [R(1, b - 1), b, R(1, d - 1), d]; }, (a, b, c, d) => b !== d && gcd(a, b) === 1 && gcd(c, d) === 1 && b * d / gcd(b, d) <= 24 && a / b > c / d), L = b * d / gcd(b, d), x = a * L / b, y = c * L / d, g = Math.random() < .5 && (x + y) % L ? 1 : -1, z = x + g * y, op = g > 0 ? "+" : "−"; const s = []; if (b !== L) s.push(`${a}/${b} = ${x}/${L}`); if (d !== L) s.push(`${c}/${d} = ${y}/${L}`); s.push(`${x}/${L} ${op} ${y}/${L} = ${z}/${L}`); if (gcd(z, L) > 1) s.push(`${z}/${L} = ${frac(z, L)}`); return { t: `${a}/${b} ${op} ${c}/${d}`, a: frac(z, L), s }; }],
+  ["f2d", "Repartir por partes", 7, "APR", "Saca una parte y multiplica por las que te tocan.", () => { const [a, d] = pick([[2, 3], [3, 4], [2, 5], [3, 5], [5, 8], [3, 8]]), q = R(4, 40) * 10; return word(`De una venta de ${mon(d * q)} te tocan ${a}/${d}. ¿Cuánto recibes?`, mon(a * q), [`${n(d * q)} ÷ ${d} = ${q}`, `${q} × ${a} = ${n(a * q)}`]); }] ] } ] },
+
+{ id: "P", name: "Porcentajes", op: "%", units: [
+ { id: "P1", name: "Los porcentajes ancla", sk: [
+  ["p1a", "50%", 2.6, "APRC", "50% es la mitad.", () => { const x = R(6, 240) * 2; return pct(50, x, [`${x} ÷ 2 = ${x / 2}`]); }],
+  ["p1b", "10%", 2.4, "APRC", "Recorre el punto un lugar a la izquierda. 10% de 340 es 34; de 45 es 4.5. De aquí sale todo lo demás.", () => { const x = Math.random() < .7 ? R(2, 99) * 10 : R(12, 480); return pct(10, x, [`${x} ÷ 10 = ${n(x / 10)}`]); }],
+  ["p1c", "1%", 2.6, "APR", "Recorre el punto dos lugares. 1% de 850 es 8.5.", () => { const x = R(2, 90) * 50; return pct(1, x, [`${n(x)} ÷ 100 = ${n(x / 100)}`]); }],
+  ["p1d", "25%", 3.6, "APRC", "Mitad de la mitad.", () => { const x = R(4, 120) * 4; return pct(25, x, [`${x} ÷ 2 = ${x / 2}`, `${x / 2} ÷ 2 = ${x / 4}`]); }],
+  ["p1e", "5%", 3.4, "APRC", "Saca el 10% y quédate con la mitad.", () => { const x = R(2, 45) * 20; return pct(5, x, [`10% de ${x} = ${x / 10}`, `${x / 10} ÷ 2 = ${x / 20}`]); }],
+  ["p1f", "20%", 3.2, "APRC", "Saca el 10% y dóblalo.", () => { const x = R(3, 95) * 10; return pct(20, x, [`10% de ${x} = ${x / 10}`, `${x / 10} × 2 = ${x / 5}`]); }] ] },
+ { id: "P2", name: "Armar cualquier porcentaje", sk: [
+  ["p2a", "15%", 4.5, "APRC", "10% más su mitad. 15% de 260: 26 + 13 = 39.", () => { const x = R(2, 45) * 20; return pct(15, x, [`10% de ${x} = ${x / 10}`, `${x / 10} ÷ 2 = ${x / 20}`, `${x / 10} + ${x / 20} = ${n(x * .15)}`]); }],
+  ["p2b", "30%, 40%, 60%, 70%…", 4, "APRC", "10% por 3, por 4, por 6… Para 90% saca el 10% y réstalo.", () => { const x = R(3, 60) * 10, k = pick([3, 4, 6, 7, 8]); return pct(k * 10, x, [`10% de ${x} = ${x / 10}`, `${x / 10} × ${k} = ${x / 10 * k}`]); }],
+  ["p2c", "75%", 5, "APRC", "Saca el 25% y quítalo del total. 75% de 80: 80 − 20.", () => { const x = R(4, 100) * 4; return pct(75, x, [`25% de ${x} = ${x / 4}`, `${x} − ${x / 4} = ${x * 3 / 4}`]); }],
+  ["p2d", "35%, 45%, 65%, 85%…", 7, "APR", "Decenas de porcentaje más el 5%. 35% es 30% + 5%.", () => { const x = R(2, 30) * 20, k = pick([3, 4, 6, 8]); return pct(k * 10 + 5, x, [`10% de ${x} = ${x / 10}`, `${x / 10} × ${k} = ${x / 10 * k}`, `5% de ${x} = ${x / 20}`, `${x / 10 * k} + ${x / 20} = ${n(x * (k * 10 + 5) / 100)}`]); }],
+  ["p2e", "Voltear el porcentaje", 4, "APRC", "8% de 50 es igual a 50% de 8. Si al revés es más fácil, voltéalo.", () => { const [x, k] = pick([[50, 2], [25, 4], [20, 5], [10, 1]]); const [y] = gen2(() => [R(1, Math.floor(98 / k)) * k], y => ![10, 20, 25, 50].includes(y) && y > 2); return pct(y, x, [`${y}% de ${x} = ${x}% de ${y}`, `${x}% de ${y} = ${n(x * y / 100)}`]); }],
+  ["p2f", "16% (el IVA)", 7, "APR", "10% + 5% + 1%. 16% de 300: 30 + 15 + 3 = 48.", () => { const x = R(2, 40) * 50; return pct(16, x, [`10% de ${n(x)} = ${x / 10}`, `5% de ${n(x)} = ${n(x / 20)}`, `1% de ${n(x)} = ${n(x / 100)}`, `${x / 10} + ${n(x / 20)} + ${n(x / 100)} = ${n(x * .16)}`]); }] ] },
+ { id: "P3", name: "Porcentajes con dinero", sk: [
+  ["p3a", "Precio con descuento", 8, "APR", "Dos caminos: resta el descuento, o saca directo lo que sí pagas. 20% menos es pagar el 80%.", () => { const p = R(5, 60) * 20, d = pick([10, 15, 20, 25, 30, 40, 50]), x = p * d / 100; return word(`${pick(COSAS).replace(/^./, c => c.toUpperCase())} de ${mon(p)} con ${d}% de descuento. ¿Cuánto pagas?`, mon(p - x), [`${d}% de ${n(p)} = ${n(x)}`, `${n(p)} − ${n(x)} = ${n(p - x)}`]); }],
+  ["p3b", "Precio más IVA", 10, "APR", "Saca el 16% y súmalo al precio.", () => { const p = R(2, 30) * 50, x = p * .16; return word(`Un servicio cuesta ${mon(p)} más 16% de IVA. ¿Cuál es el total?`, mon(p + x), [`10% de ${n(p)} = ${p / 10}`, `6% de ${n(p)} = ${n(p * .06)}`, `${n(p)} + ${p / 10} + ${n(p * .06)} = ${n(p + x)}`]); }],
+  ["p3c", "Cuenta más propina", 7, "APR", "10%: recorre el punto. 15%: agrega la mitad de eso.", () => { const p = R(6, 48) * 20, d = pick([10, 15, 20]); return word(`La cuenta es de ${mon(p)} y dejas ${d}% de propina. ¿Cuánto pagas en total?`, mon(p + p * d / 100), [`${d}% de ${n(p)} = ${n(p * d / 100)}`, `${n(p)} + ${n(p * d / 100)} = ${n(p + p * d / 100)}`]); }],
+  ["p3d", "¿Qué porcentaje es?", 6.5, "APR", "Saca el 10% del total y mira cuántas veces cabe. 15 de 60: el 10% es 6, cabe 2.5 veces, es 25%.", () => { const w = pick([20, 40, 60, 80, 120, 200, 300, 400, 500]), p = R(1, 19) * 5, a = w * p / 100; return { t: `¿Qué % es ${n(a)} de ${n(w)}?`, a: p + "%", s: pctSteps(a, w), w: 1 }; }],
+  ["p3e", "Ganancia sobre el costo", 9, "APR", "Resta para saber cuánto ganas. Luego compáralo con lo que te costó.", () => { const c = R(3, 30) * 20, p = pick([10, 20, 25, 30, 40, 50, 60, 75]), v = c + c * p / 100; return word(`Compras en ${mon(c)} y vendes en ${mon(v)}. ¿Qué porcentaje ganas sobre el costo?`, p + "%", [`${n(v)} − ${n(c)} = ${n(v - c)}`].concat(pctSteps(v - c, c))); }],
+  ["p3f", "Margen sobre la venta", 9, "APR", "Ojo: el margen se compara con el precio de venta, no con el costo. Compras en 60 y vendes en 100: ganas 40, margen 40%.", () => { const v = R(3, 30) * 20, p = pick([10, 20, 25, 30, 40, 50, 60]), c = v - v * p / 100; return word(`Te cuesta ${mon(c)} y lo vendes en ${mon(v)}. ¿Qué margen tienes sobre la venta?`, p + "%", [`${n(v)} − ${n(c)} = ${n(v - c)}`].concat(pctSteps(v - c, v))); }],
+  ["p3g", "Precio original", 9, "APR", "Si pagaste con 20% menos, pagaste el 80%. Divide entre 8 para saber el 10% y multiplica por 10. No le sumes el 20%: ese es el error clásico.", () => { const o = R(3, 40) * 20, d = pick([10, 20, 25, 30, 40, 50]), p = o * (100 - d) / 100, k = (100 - d) / 10; const s = [`100 − ${d} = ${100 - d}`].concat(d === 25 ? [`${n(p)} ÷ 3 = ${n(p / 3)}`, `${n(p / 3)} × 4 = ${n(o)}`] : [`${n(p)} ÷ ${k} = ${n(p / k)}`, `${n(p / k)} × 10 = ${n(o)}`]); return word(`Pagaste ${mon(p)} por algo que tenía ${d}% de descuento. ¿Cuál era el precio original?`, mon(o), s); }],
+  ["p3h", "Descuento sobre descuento", 11, "APR", "20% y luego 10% no es 30%. El segundo se calcula sobre lo que ya bajó.", () => { const p = R(2, 20) * 100, d = pick([10, 20, 30, 50]), e = 10, x = p * (100 - d) / 100; return word(`Precio ${mon(p)}, con ${d}% de descuento y un ${e}% adicional sobre lo que queda. ¿Cuánto pagas?`, mon(x * .9), [`${d}% de ${n(p)} = ${n(p - x)}`, `${n(p)} − ${n(p - x)} = ${n(x)}`, `10% de ${n(x)} = ${n(x / 10)}`, `${n(x)} − ${n(x / 10)} = ${n(x * .9)}`]); }] ] },
+ { id: "P4", name: "Dinero de experto", sk: [
+  ["p4a", "Quitar el IVA", 12, "APR", "El total ya es el 116%. Divide entre 116 y agrega dos ceros. No le restes el 16%: ese es el error clásico.", () => { const q = R(2, 25), p = q * 116; return word(`Un precio de ${mon(p)} ya incluye 16% de IVA. ¿Cuánto es sin IVA?`, mon(q * 100), [`${n(p)} ÷ 116 = ${q}`, `${q} × 100 = ${n(q * 100)}`]); }],
+  ["p4b", "Subir y luego bajar", 12, "APR", "Subir 20% y bajar 20% no te deja igual: el descuento se calcula sobre el precio ya inflado.", () => { const p = R(2, 20) * 100, d = pick([10, 20, 50]), x = p * d / 100, y = p + x, z = y * d / 100; return word(`Subes ${d}% un precio de ${mon(p)} y después le haces ${d}% de descuento. ¿En cuánto queda?`, mon(y - z), [`${d}% de ${n(p)} = ${n(x)}`, `${n(p)} + ${n(x)} = ${n(y)}`, `${d}% de ${n(y)} = ${n(z)}`, `${n(y)} − ${n(z)} = ${n(y - z)}`]); }],
+  ["p4c", "Precio para lograr un margen", 11, "APR", "Si quieres 40% de margen, el costo es el 60% del precio. Divide el costo entre 0.60. Sumarle 40% al costo te deja menos margen del que crees.", () => { const m = pick([20, 25, 30, 40, 50, 60]), v = R(3, 40) * 20, c = v * (100 - m) / 100, k = (100 - m) / 10; return word(`Algo te cuesta ${mon(c)} y quieres un margen de ${m}% sobre la venta. ¿En cuánto lo vendes?`, mon(v), [`100 − ${m} = ${100 - m}`].concat(m === 25 ? [`${n(c)} ÷ 3 = ${n(c / 3)}`, `${n(c / 3)} × 4 = ${n(v)}`] : [`${n(c)} ÷ ${k} = ${n(c / k)}`, `${n(c / k)} × 10 = ${n(v)}`])); }],
+  ["p4d", "Interés simple", 9, "APR", "Calcula el interés de un mes y multiplícalo por los meses.", () => { const c = R(2, 40) * 500, i = R(2, 6), m = R(2, 12), x = c * i / 100; return word(`Pides ${mon(c)} al ${i}% mensual, sin capitalizar. ¿Cuánto pagas solo de interés en ${m} meses?`, mon(x * m), [`${i}% de ${n(c)} = ${n(x)}`].concat(mulSteps(x, m))); }],
+  ["p4e", "Interés compuesto, dos años", 13, "APR", "El segundo año gana interés sobre el interés. Suma el primero y vuelve a sacar el porcentaje.", () => { const c = R(1, 20) * 1000, i = pick([5, 10, 20]), x = c * i / 100, y = c + x, z = y * i / 100; return word(`Inviertes ${mon(c)} al ${i}% anual y reinviertes todo. ¿Cuánto tienes en 2 años?`, mon(y + z), [`${i}% de ${n(c)} = ${n(x)}`, `${n(c)} + ${n(x)} = ${n(y)}`, `${i}% de ${n(y)} = ${n(z)}`, `${n(y)} + ${n(z)} = ${n(y + z)}`]); }],
+  ["p4f", "La regla del 72", 5, "APR", "72 entre la tasa te da, aproximadamente, los años en que se duplica tu dinero. Al 8%, unos 9 años.", () => { const a = pick([3, 4, 6, 8, 9, 12, 18]), b = 72 / a; return Math.random() < .5 ? word(`Al ${a}% anual, ¿en cuántos años se duplica tu dinero, según la regla del 72?`, n(b), [`72 ÷ ${a} = ${b}`]) : word(`¿Qué tasa anual duplica tu dinero en ${a} años, según la regla del 72?`, b + "%", [`72 ÷ ${a} = ${b}`]); }],
+  ["p4g", "Pagos a meses", 10, "APR", "Entre 3, 6, 9 o 12: divide primero entre 3 y luego entre lo que falte.", () => { const q = pick([3, 6, 9, 12]), u = R(40, 450), p = q * u; return word(`Compras algo de ${mon(p)} a ${q} meses sin intereses. ¿Cuánto pagas al mes?`, mon(u), q === 3 ? divSteps(p, 3) : [`${n(p)} ÷ 3 = ${n(p / 3)}`, `${n(p / 3)} ÷ ${q / 3} = ${u}`]); }] ] } ] },
+
+{ id: "X", name: "Pro", op: "∞", units: [
+ { id: "X1", name: "Todo mezclado", sk: [
+  ["x1a", "Sumas y restas mezcladas", 4.2, "PRIC", "Mira el signo antes que los números. Al mezclar, el error típico es seguir con la operación anterior.", () => { if (Math.random() < .5) return add(R(11, 99), R(11, 99)); const [a, b] = gen2(() => [R(31, 150), R(11, 89)], (a, b) => a > b + 5); return sub(a, b); }],
+  ["x1b", "Multiplicar y dividir mezclados", 4, "PRI", "Cada multiplicación trae dos divisiones gratis.", () => { const a = R(3, 12), b = R(3, 12); return Math.random() < .5 ? mul(a, b) : div(a * b, b); }],
+  ["x1c", "Primero lo que multiplica", 5, "APRC", "Multiplicar y dividir va antes que sumar y restar, aunque aparezca después. 6 + 4 × 5 = 26.", () => { const b = R(3, 9), c = R(3, 9), a = R(5, 60); if (Math.random() < .5) return { t: `${a} + ${b} × ${c}`, a: n(a + b * c), s: [`${b} × ${c} = ${b * c}`, `${a} + ${b * c} = ${a + b * c}`] }; const d = b * c + a; return { t: `${d} − ${b} × ${c}`, a: n(a), s: [`${b} × ${c} = ${b * c}`, `${d} − ${b * c} = ${a}`] }; }],
+  ["x1d", "Con paréntesis", 6, "APRC", "El paréntesis manda. Resuélvelo, suéltalo y sigue con ese número.", () => { const a = R(4, 30), b = R(3, 20), c = R(3, 9); if (Math.random() < .5) return { t: `(${a} + ${b}) × ${c}`, a: n((a + b) * c), s: [`${a} + ${b} = ${a + b}`].concat(mulSteps(a + b, c)) }; return { t: `(${a + b} − ${b}) × ${c}`, a: n(a * c), s: [`${a + b} − ${b} = ${a}`].concat(mulSteps(a, c)) }; }],
+  ["x1e", "Las cuatro operaciones", 5, "PRC", "Sin avisar qué viene. Aquí se nota si las técnicas ya son automáticas.", () => { const k = R(1, 5); if (k === 1) return add(R(25, 299), R(12, 99)); if (k === 2) { const b = R(12, 89); return sub(R(b + 5, 299), b); } if (k === 3) return mul(R(12, 59), R(3, 9)); if (k === 4) { const b = R(3, 9); return div(b * R(6, 35), b); } const x = R(2, 40) * 20, p = pick([5, 10, 20, 25, 50]); return pct(p, x, p === 10 ? [`${x} ÷ 10 = ${x / 10}`] : [`10% de ${x} = ${x / 10}`, `${x / 10} × ${p / 10} = ${x * p / 100}`]); }] ] },
+ { id: "X2", name: "Números de negocio", sk: [
+  ["x2a", "Ganancia total", 11, "APR", "Primero la ganancia por pieza, luego por la cantidad. Es más corto que calcular ventas y costos por separado.", () => { const c = R(4, 30) * 5, g = R(2, 12) * 5, q = R(6, 40); return word(`Compras ${q} piezas a ${mon(c)} y las vendes a ${mon(c + g)}. ¿Cuánto ganas en total?`, mon(g * q), [`${c + g} − ${c} = ${g}`].concat(mulSteps(q, g))); }],
+  ["x2b", "Precio por pieza", 9, "APR", "Divide el paquete. Si no sale fácil, saca la mitad de ambos hasta que se simplifique.", () => { const q = pick([6, 8, 12, 15, 20, 24]), u = R(4, 45); return word(`Una caja de ${q} piezas cuesta ${mon(q * u)}. ¿A cuánto sale cada una?`, mon(u), divSteps(q * u, q)); }],
+  ["x2c", "Regla de tres", 11, "APR", "Baja a la unidad y vuelve a subir. Si 3 cuestan 84, uno cuesta 28.", () => { const a = R(2, 8), u = R(4, 35); const [b] = gen2(() => [R(3, 12)], b => b !== a); return word(`Si ${a} kilos cuestan ${mon(a * u)}, ¿cuánto cuestan ${b} kilos?`, mon(b * u), [`${a * u} ÷ ${a} = ${u}`].concat(mulSteps(u, b))); }],
+  ["x2d", "Punto de equilibrio", 10, "APR", "Gasto fijo entre lo que ganas por pieza. Antes de esa cantidad pierdes, después ganas.", () => { const g = pick([10, 15, 20, 25, 30, 40, 50]), q = R(8, 60); return word(`Tienes ${mon(g * q)} de gastos fijos y ganas ${mon(g)} por pieza. ¿Cuántas piezas necesitas para salir a mano?`, n(q), divSteps(g * q, g)); }],
+  ["x2e", "Poner precio", 10, "APR", "Saca el porcentaje del costo y súmalo.", () => { const c = R(3, 40) * 20, p = pick([20, 25, 30, 35, 40, 50, 60]); return word(`Algo te cuesta ${mon(c)} y quieres ganar ${p}% sobre el costo. ¿A cuánto lo vendes?`, mon(c + c * p / 100), [`${p}% de ${n(c)} = ${n(c * p / 100)}`, `${n(c)} + ${n(c * p / 100)} = ${n(c + c * p / 100)}`]); }],
+  ["x2f", "Destello largo", 3.5, "PR", "Ocho números, con sumas y restas. Si llegas aquí con dos estrellas, ya calculas mejor que casi cualquiera que conozcas.", () => Object.assign(flash(mixChain(8, 5, 40)), { fs: 1.5 })] ] },
+ { id: "X3", name: "Estimar y comprobar", sk: [
+  ["x3a", "Estimar sumas y restas", 5, "APR", "Redondea cada número a la centena más cercana y opera. Así detectas al instante un total equivocado.", () => { const [a, b] = gen2(() => [R(310, 980), R(120, 890)], (a, b) => a > b + 120 && a % 100 && b % 100 && a % 100 !== 50 && b % 100 !== 50), x = Math.round(a / 100) * 100, y = Math.round(b / 100) * 100, u = Math.random() < .5, o = u ? "+" : "−"; return u || x > y ? word(`Estima ${a} ${o} ${b}. Redondea cada número a la centena.`, n(u ? x + y : x - y), [`${n(x)} ${o} ${n(y)} = ${n(u ? x + y : x - y)}`]) : word(`Estima ${a} + ${b}. Redondea cada número a la centena.`, n(x + y), [`${n(x)} + ${n(y)} = ${n(x + y)}`]); }],
+  ["x3b", "Estimar multiplicaciones", 5.5, "APR", "Redondea cada número a la decena y multiplica. 48 × 71 es más o menos 50 × 70 = 3,500.", () => { const [a, b] = gen2(() => [R(16, 94), R(16, 94)], (a, b) => a % 5 && b % 5), x = Math.round(a / 10) * 10, y = Math.round(b / 10) * 10; return word(`Estima ${a} × ${b}. Redondea cada número a la decena.`, n(x * y), [`${x} × ${y} = ${n(x * y)}`]); }],
+  ["x3c", "El último dígito", 3.5, "APR", "El último dígito de una multiplicación solo depende de los últimos dígitos. Si no coincide, está mal.", () => { const a = R(23, 989), b = R(13, 99), u = a % 10, v = b % 10; return word(`¿En qué dígito termina ${a} × ${b}?`, String(u * v % 10), [`${u} × ${v} = ${u * v}`]); }],
+  ["x3d", "La prueba del 9", 6, "APR", "Suma los dígitos hasta que quede uno solo: ese es el residuo entre 9 (si queda 9, es 0). Para revisar a × b, haz lo mismo con cada número: los residuos multiplicados deben dar el del resultado.", () => { const x = R(1000, 9999), s = []; let c = x; while (c > 9) { const d = String(c).split(""), t = d.reduce((p, q) => p + +q, 0); s.push(`${d.join(" + ")} = ${t}`); c = t; } if (c === 9) s.push("9 − 9 = 0"); return word(`¿Qué residuo deja ${n(x)} entre 9? Suma sus dígitos.`, String(x % 9), s); }] ] },
+ { id: "X4", name: "Examen de experto", sk: [
+  ["x4a", "Sumas y restas sin aviso", 5, "PR", "Todas las técnicas de sumar y restar revueltas. Decide el método en menos de un segundo: compensar, contar hacia arriba o ir de izquierda a derecha.", mix("s3e s3d s4c s4e s4f s6a s6b r3e r3d r4b r4d r4e r4f r5b".split(" "))],
+  ["x4b", "Multiplicar y dividir sin aviso", 7, "PR", "Antes de calcular busca el atajo: ¿termina en 5?, ¿está cerca de una decena?, ¿es simétrico?, ¿se pueden doblar los dos?", mix("m1e m2c m2d m2e m2f m2g m3d m3e m3f m3g m4a m5a m5b m5c d2c d2d d2e d3b d3e d4b d5a d5b d5d".split(" "))],
+  ["x4c", "Dinero sin aviso", 9, "PR", "Lee qué te piden antes de tocar un número. La mayoría de los errores aquí son de lectura, no de cálculo.", mix("p2a p2d p2f p3a p3b p3e p3f p3g p3h p4a p4b p4c p4d x2a x2b x2c x2d x2e r5a s6e f2d".split(" "))],
+  ["x4d", "Destello relámpago", 3.5, "PR", "Diez números, con sumas y restas, a mayor velocidad. No digas los números, solo el parcial.", () => Object.assign(flash(mixChain(10, 5, 60)), { fs: 1.2 })] ] } ] }
+];
+const RUTA = "S1 R1 S2 R2 S3 R3 M1 D1 P1 S4 R4 M2 D2 F1 P2 X1 S5 M3 D3 P3 R5 F2 S6 D4 M4 X2 X3 P4 M5 D5 X4".split(" ");
+const KN = { A: "Aprende", P: "Práctica", R: "Rápido", I: "Al revés", C: "A ciegas", T: "Contrarreloj", E: "Examen" };
+const KQ = { A: 10, P: 15, R: 20, I: 15, C: 12, E: 25 };
+const KF = { A: 3, P: 1.5, R: 1, I: 1.5, C: 1.4, T: 1, E: 1 };
+
+const UNIT = {}, SKILL = {}, LV = {}, LVS = [];
+for (const tr of TRACKS) {
+  let num = 0; tr.lv = [];
+  tr.units.forEach((u, ui) => {
+    u.tr = tr; u.prev = ui ? tr.units[ui - 1] : null; u.lv = []; UNIT[u.id] = u;
+    const put = (id, k, sk) => { const l = { id, k, sk, u, num: ++num, pos: u.lv.length }; u.lv.push(l); tr.lv.push(l); LVS.push(l); LV[id] = l; };
+    u.sk = u.sk.map(a => { const s = { id: a[0], name: a[1], T: a[2], ks: a[3], tip: a[4], gen: a[5], u }; SKILL[s.id] = s; return s; });
+    u.sk.forEach(s => { for (const k of s.ks) put(s.id + k, k, s); });
+    put(u.id + "T", "T"); put(u.id + "E", "E");
+  });
+}
+function makeQ(sk, kind) {
+  let q = sk.gen(); const base = q;
+  if (kind === "I" && q.i) q = q.i;
+  return { t: q.t, a: String(q.a), s: q.s, w: base.w && kind !== "I", f: base.f, fs: base.fs || 1, sk: sk.id, g: base.T || sk.T, T: base.T || sk.T, ng: base.ng };
+}
+
+/* ===================== PROGRESO DEL CURSO ===================== */
+const REV_INT = [0, 1, 3, 7, 16, 35];
+const freshC = () => ({ v: 1, era: 0, lv: {}, sk: {}, rv: {}, days: {}, set: { pace: 1, goal: 15, hard: false, vib: true }, updated: 0 });
+let C = freshC();
+function sanitizeC(o) {
+  const c = freshC(); if (!o || typeof o !== "object") return null;
+  const N = (x, lo, hi) => { x = +x; return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : lo; }, T = 1e14;
+  c.era = N(o.era, 0, T); c.updated = N(o.updated, 0, T);
+  for (const k in o.lv || {}) if (LV[k] && Array.isArray(o.lv[k])) { const a = o.lv[k]; c.lv[k] = [Math.round(N(a[0], 0, 3)), N(a[1], 0, 1e6), N(a[2], 0, 1e4), Math.round(N(a[3], 0, 1e6))]; }
+  for (const k in o.sk || {}) if (SKILL[k] && o.sk[k]) { const a = o.sk[k]; c.sk[k] = { n: Math.round(N(a.n, 0, 1e7)), ok: Math.round(N(a.ok, 0, 1e7)), r: Array.isArray(a.r) ? a.r.slice(-12).map(x => N(x, 0, 99)) : [] }; }
+  for (const k in o.rv || {}) if (SKILL[k] && o.rv[k]) { const a = o.rv[k]; c.rv[k] = { b: Math.round(N(a.b, 1, 5)), due: N(a.due, 0, T), l: N(a.l, 0, T) }; }
+  for (const k in o.days || {}) if (/^\d{4}-\d{2}-\d{2}$/.test(k) && o.days[k]) { const a = o.days[k]; c.days[k] = { n: Math.round(N(a.n, 0, 1e6)), ok: Math.round(N(a.ok, 0, 1e6)), ms: N(a.ms, 0, 1e9), pr: Math.round(N(a.pr, 0, 999)) }; }
+  if (o.set) { if ([1.5, 1, 0.75].includes(+o.set.pace)) c.set.pace = +o.set.pace; if ([5, 10, 15, 20, 30].includes(+o.set.goal)) c.set.goal = +o.set.goal; c.set.hard = !!o.set.hard; c.set.vib = o.set.vib !== false; }
+  return c;
+}
+// Une dos copias sin perder avance (dos dispositivos, o nube y celular)
+function mergeC(a, b) {
+  if (a.era !== b.era) return a.era > b.era ? a : b;
+  const c = freshC(); c.era = a.era; c.updated = Math.max(a.updated, b.updated); c.set = (b.updated > a.updated ? b : a).set;
+  for (const k of new Set([...Object.keys(a.lv), ...Object.keys(b.lv)])) { const x = a.lv[k], y = b.lv[k]; c.lv[k] = !x ? y : !y ? x : [Math.max(x[0], y[0]), Math.max(x[1], y[1]), x[2] && y[2] ? Math.min(x[2], y[2]) : x[2] || y[2], Math.max(x[3], y[3])]; }
+  for (const k of new Set([...Object.keys(a.sk), ...Object.keys(b.sk)])) { const x = a.sk[k], y = b.sk[k]; c.sk[k] = !x ? y : !y ? x : x.n >= y.n ? x : y; }
+  for (const k of new Set([...Object.keys(a.rv), ...Object.keys(b.rv)])) { const x = a.rv[k], y = b.rv[k]; c.rv[k] = !x ? y : !y ? x : x.l >= y.l ? x : y; }
+  for (const k of new Set([...Object.keys(a.days), ...Object.keys(b.days)])) { const x = a.days[k], y = b.days[k]; c.days[k] = !x ? y : !y ? x : x.n >= y.n ? { ...x, pr: Math.max(x.pr, y.pr) } : { ...y, pr: Math.max(x.pr, y.pr) }; }
+  return c;
+}
+const need = l => l.k === "R" || l.k === "E" ? 2 : 1;
+const stars = l => (C.lv[l.id] || [0])[0];
+const passed = l => stars(l) >= need(l);
+const examOK = u => passed(LV[u.id + "E"]);
+const unitOpen = u => !u.prev || examOK(u.prev) || u.lv.some(l => C.lv[l.id]);
+const isOpen = l => unitOpen(l.u) && (l.k === "E" || l.pos === 0 || examOK(l.u) || passed(l) || passed(l.u.lv[l.pos - 1]));
+const done = l => passed(l) || examOK(l.u);
+function nextLevel(tr) {
+  for (const id of RUTA) { const u = UNIT[id]; if (tr && u.tr !== tr || examOK(u)) continue; const l = u.lv.find(x => !passed(x)); if (l) return l; }
+  return null;
+}
+const dueSkills = () => Object.keys(C.rv).filter(k => C.rv[k].due <= Date.now()).sort((a, b) => C.rv[a].b - C.rv[b].b || C.rv[a].due - C.rv[b].due);
+function schedule(id, b, extra) { const d = new Date(); d.setHours(3, 0, 0, 0); d.setDate(d.getDate() + REV_INT[b] + (extra || 0)); C.rv[id] = { b, due: d.getTime(), l: Date.now() }; }
+const today = () => { const k = dayKey(new Date()); return C.days[k] || (C.days[k] = { n: 0, ok: 0, ms: 0, pr: 0 }); };
+const actDay = k => (S.days[k] ? S.days[k].n : 0) + (C.days[k] ? C.days[k].n : 0);
+function streakAll() { const d = new Date(); let c = 0; if (!actDay(dayKey(d))) d.setDate(d.getDate() - 1); while (actDay(dayKey(d))) { c++; d.setDate(d.getDate() - 1); } return c; }
+// Rango: unidades aprobadas y tablas dominadas. Para cada uno hacen falta las dos cosas.
+const RANKS = [["Novato", 0, 0], ["Aprendiz", 4, 0], ["Intermedio", 10, 20], ["Avanzado", 18, 50], ["Experto", 26, 70], ["Pro", RUTA.length, 78]];
+function rank() { const u = RUTA.filter(id => examOK(UNIT[id])).length, m = masteredCount(); let i = 0; while (i + 1 < RANKS.length && u >= RANKS[i + 1][1] && m >= RANKS[i + 1][2]) i++; const x = RANKS[i + 1], f = []; if (x && u < x[1]) f.push(`${x[1] - u} ${x[1] - u === 1 ? "unidad" : "unidades"}`); if (x && m < x[2]) f.push(`${x[2] - m} ${x[2] - m === 1 ? "tabla" : "tablas"}`); return { i, name: RANKS[i][0], next: x && x[0], f: f.join(" y ") }; }
+const isNew = () => !Object.keys(C.lv).length && !Object.keys(C.sk).length;
+// Prueba de ubicación: de fácil a difícil en cada camino. 3 bien = unidad superada; 2 mal o muy lentas = ahí empiezas.
+const PLACE = [["S", 4], ["R", 4], ["M", 3], ["D", 3], ["F", 1], ["P", 2]];
+function placeItem() {
+  const p = G.p;
+  for (;;) {
+    if (p.hit >= 3) { p.pass.push(p.us[p.ui].id); p.ui++; p.hit = p.miss = p.k = 0; p.ord = null; }
+    if (p.miss >= 2 || (p.us && p.ui >= p.us.length)) { p.us = null; p.ti++; }
+    if (p.ti >= PLACE.length) return null;
+    if (!p.us) { const [id, c] = PLACE[p.ti]; p.tr = TRACKS.find(t => t.id === id); p.us = p.tr.units.slice(0, c).filter(u => !examOK(u)); p.ui = p.hit = p.miss = p.k = 0; p.ord = null; if (!p.us.length) continue; }
+    if (!p.ord) p.ord = shuffle(p.us[p.ui].sk.slice());
+    const x = uniq(G.items, () => { const y = makeQ(p.ord[p.k % p.ord.length], "P"); y.g = y.T * 1.3 * C.set.pace; return y; }); p.k++; G.items.push(x); return { ...x, first: true, tag: p.tr.name };
+  }
+}
+function applyPlace() { let i = 0; for (const id of G.p.pass) { C.lv[id + "E"] = [2, 0, 0, 0]; for (const s of UNIT[id].sk) if (!C.rv[s.id]) schedule(s.id, 1, Math.floor(i++ / 8)); } }
+
+/* ===================== GUARDADO ===================== */
+const LSK = "tablas_al_instante_v1", LSC = "calculo_curso_v1";
+let storageOK = true, cloud = "off", refS = null, refC = null, cloudTimer = null, busy = false, dirtyS = false, dirtyC = false;
+function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+function lsLoad() {
+  try { localStorage.setItem(LSK + "_t", "1"); localStorage.removeItem(LSK + "_t"); } catch (e) { storageOK = false; return; }
+  S = sanitize(lsGet(LSK)) || S; C = sanitizeC(lsGet(LSC)) || C;
+}
+function put(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) { storageOK = false; } }
+function save() { S.updated = Date.now(); put(LSK, S); dirtyS = true; later(4000); }
+function saveC() { C.updated = Date.now(); put(LSC, C); dirtyC = true; later(4000); }
+function later(ms) { if (!refC) return; clearTimeout(cloudTimer); cloudTimer = setTimeout(push, ms); }
+async function push() {
+  if (!refC || busy || !(dirtyS || dirtyC)) return; busy = true;
+  const a = dirtyS, b = dirtyC; dirtyS = dirtyC = false;
+  try { if (a) await refS.set({ json: JSON.stringify(S), updated: S.updated }); if (b) await refC.set({ json: JSON.stringify(C), updated: C.updated }); cloud = "ok"; }
+  catch (e) { cloud = "err"; dirtyS = dirtyS || a; dirtyC = dirtyC || b; }
+  busy = false; if ((dirtyS || dirtyC) && cloud === "ok") later(4000);
+}
+async function initCloud() {
+  try {
+    if (typeof claude === "undefined" || !claude.use) return;
+    const db = await claude.use("db"), user = await claude.use("user"); if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    const col = db.collection("data/users/" + id), rs = col.doc("tablas"), rc = col.doc("calculo");
+    const [ds, dc] = [await rs.get(), await rc.get()]; const parse = d => { try { return JSON.parse(d.data().json); } catch (e) { return null; } };
+    if (ds.exists) { const o = sanitize(parse(ds)); if (o && o.updated > S.updated) { S = o; put(LSK, S); } else if (S.updated > (o ? o.updated : 0)) dirtyS = true; } else if (S.updated) dirtyS = true;
+    if (dc.exists) { const o = sanitizeC(parse(dc)); if (o) { C = mergeC(C, o); put(LSC, C); } }
+    if (C.updated) dirtyC = true;
+    refS = rs; refC = rc; cloud = "ok"; later(1500);
+    if (view !== "play") render();
+  } catch (e) { cloud = "err"; }
+}
+
+/* ===================== PANTALLAS ===================== */
+let view = "home", arg = null, tabV = "p", statSel = null, q = null, G = null, fbTimer = null, tick = null, flashT = [], hiddenAt = 0, backupText = "", resetArm = false, msg = "", exQ = null;
+const $app = document.getElementById("app"), $nav = document.getElementById("nav"), $ = id => document.getElementById(id);
+const fmt = ms => (ms / 1000).toFixed(1) + " s";
+const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+const star = k => `<em>${"★".repeat(k)}</em>${"★".repeat(3 - k)}`;
+const stepsHTML = s => `<ul class="steps">${s.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+/* --- dibujos de las lecciones: recta con saltos, rectángulo de áreas y barra partida --- */
+const num = t => +t.replace(/[$,]/g, "");
+const svgBox = (h, lbl, g) => `<svg viewBox="0 0 320 ${h}" width="100%" role="img" aria-label="${esc(lbl)}" style="display:block;margin-top:10px" font-size="14" fill="#e8eefc" text-anchor="middle">${g}</svg>`;
+function drawLine(s) {
+  const js = s.map(x => x.match(/^([\d,.]+) ([+−]) ([\d,.]+) = ([\d,.]+)$/)); if (!js.length || js.length > 4 || js.some((m, i) => !m || (i && num(m[1]) !== num(js[i - 1][4])))) return "";
+  const w = js.map(m => Math.sqrt(num(m[3]))), top = Math.max(...w), xs = [0]; js.forEach((m, i) => xs.push(xs[i] + (m[2] === "+" ? 1 : -1) * Math.max(w[i], top * .3)));
+  const lo = Math.min(...xs), hi = Math.max(...xs), X = v => 34 + (v - lo) / (hi - lo) * 252, vs = [num(js[0][1])].concat(js.map(m => num(m[4])));
+  let g = `<line x1="8" x2="312" y1="76" y2="76" stroke="#46587d" stroke-width="2"/>`;
+  js.forEach((m, i) => { const a = X(xs[i]), b = X(xs[i + 1]), c = m[2] === "+" ? "#4ade80" : "#fbbf24", d = b > a ? -1 : 1; g += `<path d="M${a} 72Q${(a + b) / 2} 14 ${b} 72" fill="none" stroke="${c}" stroke-width="2.5"/><path d="M${b} 73l${d * 9} -5l${-d * 5} -5z" fill="${c}"/><text x="${(a + b) / 2}" y="34" fill="${c}" font-weight="700">${m[2]}${m[3]}</text>`; });
+  g += xs.map((x, i) => `<circle cx="${X(x)}" cy="76" r="5" fill="${i === xs.length - 1 ? "#7fb0ff" : "#e8eefc"}"/><text x="${X(x)}" y="98" font-weight="700" ${i === xs.length - 1 ? 'fill="#7fb0ff"' : ""}>${n(vs[i])}</text>`).join("");
+  return svgBox(106, "Saltos sobre la recta: " + s.join(", "), g);
+}
+function drawArea(a, b) {
+  const A = places(a), B = places(b), cut = (ps, len) => { const w = ps.map(p => Math.max(Math.sqrt(p), Math.sqrt(ps[0]) * .55)), t = w.reduce((x, y) => x + y, 0); return w.map(x => x / t * len); };
+  const W = cut(A, 262), H = cut(B, B.length > 1 ? 104 : 54), C4 = ["#2f6fe0", "#15803d", "#a16207", "#9333ea", "#0e7490", "#be185d"]; let y = 26, k = 0, g = "";
+  B.forEach((q, j) => { let x = 52; g += `<text x="26" y="${y + H[j] / 2 + 5}" font-weight="700">${q}</text>`; A.forEach((p, i) => { if (!j) g += `<text x="${x + W[i] / 2}" y="18" font-weight="700">${p}</text>`; g += `<rect x="${x + 1}" y="${y + 1}" width="${W[i] - 2}" height="${H[j] - 2}" rx="6" fill="${C4[k++ % 6]}"/><text x="${x + W[i] / 2}" y="${y + H[j] / 2 + 5}" fill="#fff" font-weight="700">${n(p * q)}</text>`; x += W[i]; }); y += H[j]; });
+  return svgBox(y + 24, `${a} por ${b} partido en pedazos`, g + `<text x="183" y="${y + 18}" fill="#9db0d3">Suma los pedazos: ${n(a * b)}</text>`);
+}
+let barN = 0;
+function drawBar(k, d, total, lbl) {
+  const w = 304 / d, id = "cb" + ++barN; let g = "";
+  for (let i = 0; i < d; i++) g += `<rect x="${8 + i * w + 1}" y="22" width="${w - 2}" height="34" rx="4" fill="#1b2740"/>`;
+  g += `<clipPath id="${id}"><rect x="8" y="20" width="${304 * k / d}" height="40"/></clipPath><g clip-path="url(#${id})">`; for (let i = 0; i < d; i++) g += `<rect x="${8 + i * w + 1}" y="22" width="${w - 2}" height="34" rx="4" fill="#2f6fe0"/>`;
+  g += "</g>"; if (w >= 28) for (let i = 0; i < d; i++) g += `<text x="${8 + (i + .5) * w}" y="44" font-size="12" fill="#fff">${n(total / d)}</text>`;
+  return svgBox(80, lbl, g + `<text x="${Math.min(280, Math.max(40, 8 + 152 * k / d))}" y="14" fill="#7fb0ff" font-weight="700">${lbl}</text><text x="312" y="74" text-anchor="end" font-size="13" fill="#9db0d3">Todo = ${n(total)}</text>`);
+}
+const AREA = new Set("m1d m1e m3b m3c m3h m5e m5f".split(" "));
+function drawFor(x) {
+  let m; if (x.f) return "";
+  if (AREA.has(x.sk) && (m = x.t.match(/^([\d,]+) × ([\d,]+)$/))) return drawArea(num(m[1]), num(m[2]));
+  if (m = x.t.match(/^(\d+)\/(\d+) de ([\d,]+)$/)) return drawBar(+m[1], +m[2], num(m[3]), `${m[1]}/${m[2]} = ${x.a}`);
+  if ((m = x.t.match(/^(\d+)\/(\d+) en %$/)) && +m[2] <= 10) return drawBar(+m[1], +m[2], 100, `${m[1]}/${m[2]} = ${x.a}`);
+  if (m = x.t.match(/^(\d+)% de ([\d,]+)$/)) { const p = +m[1]; return x.sk === "p2e" ? "" : p % 25 ? drawBar(p / 10, 10, num(m[2]), `${p}% = ${x.a}`) : drawBar(p / 25, 4, num(m[2]), `${p}% = ${x.a}`); }
+  if (x.sk === "r3d" && (m = x.t.match(/^(\d+) − (\d+)$/))) { const a = +m[1], b = +m[2], c = Math.ceil(b / 10) * 10; return drawLine([`${b} + ${c - b} = ${c}`, `${c} + ${a - c} = ${a}`]); }
+  return drawLine(x.s);
+}
+const lvName = l => l.sk ? l.sk.name : l.u.name;
+const ICO = { home: "M4 19V9l8-5 8 5v10h-5v-6H9v6z", tab: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z", prog: "M4 20V11h4v9zM10 20V4h4v16zM16 20v-6h4v6z", set: "M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6" };
+function hist(v, a, rep) { try { history[rep ? "replaceState" : "pushState"]({ v, a }, ""); } catch (e) {} }
+function go(v, a, back) { if (!back) hist(v, a || null); view = v; arg = a || null; resetArm = false; msg = ""; exQ = null; render(); window.scrollTo(0, 0); }
+function render() {
+  $nav.style.display = view === "play" ? "none" : "flex";
+  const cur = { trk: "home", lvl: "home", res: "home", sum: "tab" }[view] || view;
+  $nav.innerHTML = [["home", "Curso"], ["tab", "Tablas"], ["prog", "Progreso"], ["set", "Ajustes"]].map(i => `<button data-act="go" data-v="${i[0]}" class="${cur === i[0] ? "on" : ""}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${ICO[i[0]]}"/></svg>${i[1]}</button>`).join("");
+  if (view !== "play") $app.innerHTML = { home: homeHTML, trk: trackHTML, lvl: levelHTML, tab: tabHTML, prog: progHTML, set: settingsHTML, res: resultHTML, sum: summaryHTML }[view]();
+}
+const warnHTML = () => !storageOK && cloud !== "ok" ? `<div class="warn">Este navegador no deja guardar el progreso. Usa Ajustes → Respaldo para no perderlo.</div>` : "";
+function rankHTML() { const r = rank(); return `<div class="card"><span class="mu">Tu rango</span><div style="font-size:24px;font-weight:800;line-height:1.2">${r.name}</div><div class="rank" role="img" aria-label="Rango ${r.i + 1} de ${RANKS.length}">${RANKS.map((x, i) => `<i class="${i <= r.i ? "on" : ""}"></i>`).join("")}</div><div class="mu">${r.next ? `Para ${r.next} te falta: ${r.f}.` : "Llegaste a lo más alto. Mantenlo con el repaso diario."}</div></div>`; }
+const minToday = () => { const s = S.days[dayKey(new Date())]; return (today().ms + (s ? s.ms + s.n * 700 : 0)) / 60000; };
+function welcomeHTML() {
+  return `${warnHTML()}<h1>De novato a experto en cuentas mentales</h1>
+  <p>Sin papel y sin calculadora. Empiezas en 2 + 3 y terminas sacando márgenes, IVA y 47 × 53 en segundos.</p>
+  <button class="big" data-act="place">Encontrar mi nivel<small>De 3 a 8 minutos. Te saltas lo que ya sabes.</small></button>
+  <button class="sec" data-act="lvl" data-id="${RUTA[0] === "S1" ? LVS[0].id : nextLevel().id}">Empezar desde cero</button>
+  <h2>Cómo funciona</h2><div class="card"><ul class="steps" style="font-size:16px;margin:0"><li><b>1. Aprende</b> el truco, guiado paso a paso.</li><li><b>2. Practica</b> hasta que salga rápido.</li><li><b>3. Repasa</b> justo antes de que se te olvide.</li></ul></div>
+  <div class="mu">15 minutos diarios rinden más que dos horas el domingo.</div>`;
+}
+function homeHTML() {
+  if (isNew()) return welcomeHTML();
+  const l = nextLevel(), due = dueSkills().length, goal = C.set.goal, min = minToday(), d = today(), sd = S.days[dayKey(new Date())];
+  const best = Math.max(0, ...Object.values(C.days).map(d => d.pr)), seenT = ALL.some(k => S.facts[k] && S.facts[k].seen);
+  const tabOn = seenT || !l || examOK(UNIT.S2) || "MDFPX".includes(l.u.tr.id), tabN = shortQueue().length, tabDue = dueFacts().length + newFacts().length;
+  const plan = [];
+  plan.push({ ok: !due, a: `data-act="rev"`, t: "Repasar", d: due ? `${due} ${due === 1 ? "técnica" : "técnicas"} por refrescar` : "Nada pendiente hoy" });
+  if (tabOn) plan.push({ ok: (sd && sd.n >= 20) || !tabDue, a: `data-act="tabs"`, t: "Tablas", d: (sd && sd.n >= 20) || !tabDue ? `${masteredCount()} de 78 dominadas` : `Sesión corta, ${tabN} preguntas` });
+  if (l) plan.push({ a: `data-act="lvl" data-id="${l.id}"`, t: `Avanzar: ${esc(lvName(l))}`, d: `${l.u.tr.name}, nivel ${l.num} · ${KN[l.k]}` });
+  const hot = plan.findIndex(x => !x.ok), sk = streakAll();
+  return `${warnHTML()}<h1>Cálculo al instante</h1>${rankHTML()}
+  <h2>Tu plan de hoy</h2><div class="mu">${Math.floor(min)} de ${goal} min · Racha: ${sk} ${sk === 1 ? "día" : "días"}</div><div class="prog" style="margin-bottom:12px"><i style="width:${Math.min(100, min / goal * 100)}%"></i></div>
+  ${plan.map((x, i) => x.ok ? `<div class="plan ok" style="padding:6px 14px"><span class="k" aria-label="Hecho">✓</span><span class="m"><b>${x.t}</b><span class="mu">${x.d}</span></span></div>` : `<button class="plan ${i === hot ? "hot" : ""}" ${x.a}><span class="k">${i + 1}</span><span class="m"><b>${x.t}</b><span class="mu">${x.d}</span></span></button>`).join("")}
+  ${l ? "" : `<div class="card"><b>Terminaste el curso.</b> Mantén el nivel con el repaso y sube tus estrellas a tres.</div>`}
+  <button class="sec" style="margin-top:6px" data-act="reto">Prueba de 60 segundos<small style="display:block;font-weight:500">${best ? `Tu récord: ${best} aciertos` : "Mide tu nivel de hoy y repítela cada semana"}</small></button>
+  <h2>Caminos</h2>${TRACKS.map(tr => { const d = tr.lv.filter(done).length; return `<button class="trk" data-act="trk" data-id="${tr.id}"><span class="o">${tr.op}</span><span class="m"><b>${tr.name}</b><span class="prog" style="display:block"><i style="width:${d / tr.lv.length * 100}%"></i></span><span class="mu">${d} de ${tr.lv.length} niveles</span></span></button>`; }).join("")}
+  <div class="mu">El plan te lleva por el orden recomendado, mezclando caminos. También puedes entrar directo al que quieras.</div>`;
+}
+function trackHTML() {
+  const tr = TRACKS.find(t => t.id === arg), nx = nextLevel(tr), mt = masteredCount();
+  const tile = l => { const o = isOpen(l), c = l === nx && o ? "nx" : done(l) ? "ps" : o ? "" : "lk"; return `<button class="lv ${c}" data-act="lvl" data-id="${l.id}" aria-label="Nivel ${l.num}, ${KN[l.k]}, ${stars(l)} estrellas${o ? "" : ", bloqueado"}">${l.num}. ${KN[l.k]}<span class="s">${star(stars(l))}</span></button>`; };
+  return `<button class="ghost" data-act="go" data-v="home">← Caminos</button><h1>${tr.name}</h1>
+  ${"MDF".includes(tr.id) && mt < 50 ? `<div class="warn">Llevas ${mt} de 78 tablas dominadas. Este camino depende de ellas: avanza en Tablas al mismo tiempo.</div>` : ""}
+  ${tr.units.map((u, i) => { const d = u.lv.filter(done).length, op = unitOpen(u); return `<details class="card" ${nx && nx.u === u ? "open" : ""}><summary><b>${i + 1}. ${u.name}</b> <span class="mu">${d}/${u.lv.length}${op ? "" : " · bloqueada"}</span></summary>
+  ${op && !examOK(u) ? `<button class="sec" style="margin-top:12px" data-act="lvl" data-id="${u.id}E">¿Ya lo dominas? Haz el examen y salta la unidad</button>` : ""}
+  ${u.sk.map(s => `<div class="sk"><b>${s.name}</b><div class="lvs">${u.lv.filter(l => l.sk === s).map(tile).join("")}</div></div>`).join("")}
+  <div class="sk"><b>Cierre de la unidad</b><div class="lvs">${u.lv.filter(l => !l.sk).map(tile).join("")}</div></div></details>`; }).join("")}`;
+}
+const avgT = u => u.sk.reduce((t, s) => t + s.T + (s.id.match(/^s5[ef]$|^r5f$|^x2f$|^x4d$/) ? 7 : 0), 0) / u.sk.length;
+const timedGoal = l => { const T = l ? avgT(l.u) * C.set.pace : 3; const g2 = Math.max(3, Math.round(60 / (T * 1.35 + .6))); return [Math.max(2, Math.round(g2 * .6)), g2, Math.max(g2 + 1, Math.round(60 / (T + .5)))]; };
+const goalS = (sk, k) => sk.T * KF[k] * C.set.pace;
+function rules(l) {
+  if (l.k === "T") { const g = timedGoal(l); return `60 segundos. ★ ${g[0]} aciertos · ★★ ${g[1]} · ★★★ ${g[2]}.`; }
+  if (l.k === "E") return `${KQ.E} preguntas de toda la unidad, sin pistas. Lo apruebas con ★★: 90% de aciertos, a no más de 1.5 veces el tiempo meta. ★★★: 95% y dentro del tiempo meta.`;
+  if (l.k === "A") return `${KQ.A} preguntas sin prisa${l.sk.gen && guideable(exQ) ? "; en las primeras 3 te llevo paso a paso" : ""}. ★ 80% de aciertos · ★★ 90% · ★★★ todas.`;
+  return `${KQ[l.k]} preguntas, ${/^x4[abc]$/.test(l.sk.id) ? "cada una con el tiempo meta de su técnica" : `meta de ${goalS(l.sk, l.k).toFixed(1)} s cada una`}. ★ 85% de aciertos · ★★ 90%, a no más de 1.5 veces la meta · ★★★ 95% y dentro de la meta.${l.k === "R" ? " Para avanzar necesitas ★★." : ""}`;
+}
+const KTIP = { P: "Aplica la técnica con calma. La velocidad llega sola.", R: "Ahora sí, que salga sin pensar los pasos.", I: "Se da el resultado y falta un dato. Obliga a entender la operación, no solo a repetirla.", C: "La operación aparece un momento y se borra. La sostienes en la mente. Si la pierdes, tócala para verla otra vez: cuesta 3 segundos.", T: "Todos los aciertos que puedas en un minuto, con toda la unidad mezclada.", E: "Aquí demuestras que la unidad quedó." };
+function levelHTML() {
+  const l = LV[arg], o = isOpen(l), prev = l.pos ? l.u.lv[l.pos - 1] : null;
+  if (l.sk && !exQ) exQ = makeQ(l.sk, l.k);
+  return `<button class="ghost" data-act="trk" data-id="${l.u.tr.id}">← ${l.u.tr.name}</button>
+  <div class="mu">Nivel ${l.num} · ${KN[l.k]}</div><h1>${esc(lvName(l))}</h1>
+  ${l.sk ? `<div class="card"><p>${esc(l.sk.tip)}</p><div class="ex"><b>${esc(exQ.t)}</b>${drawFor(exQ)}${stepsHTML(exQ.s)}</div><button class="ghost" data-act="exm">Ver otro ejemplo</button></div>` : ""}
+  ${KTIP[l.k] ? `<p>${KTIP[l.k]}</p>` : ""}<p class="mu">${rules(l)}</p>
+  ${stars(l) ? `<div class="stars" style="font-size:32px">${star(stars(l))}</div>` : ""}
+  ${o ? `<button class="big" data-act="play" data-id="${l.id}">Empezar</button>${l.k === "A" && !passed(l) && !examOK(l.u) ? `<button class="sec" data-act="lvl" data-id="${l.u.id}E">¿Ya lo dominas? Salta la unidad con el examen</button>` : ""}` : `<div class="warn">Bloqueado. ${unitOpen(l.u) ? `Primero supera el nivel ${prev.num} (${KN[prev.k]})${need(prev) === 2 ? " con ★★" : ""}, o aprueba el examen de la unidad.` : `Primero aprueba el examen de la unidad "${l.u.prev.name}".`}</div>`}`;
+}
+/* --- tablas --- */
+function tabHTML() {
+  const seg = `<div class="seg">${[["p", "Practicar"], ["s", "Dominio"], ["t", "Trucos"]].map(x => `<button data-act="tv" data-v="${x[0]}" class="${tabV === x[0] ? "on" : ""}">${x[1]}</button>`).join("")}</div>`;
+  if (tabV === "s") return seg + statsHTML(); if (tabV === "t") return seg + tricksHTML();
+  const m = masteredCount(), inc = includedKeys(), tbl = S.settings.tables;
+  return `${warnHTML()}${seg}<h1>Tablas del 1 al 12</h1><div class="card"><b>${m} de 78</b> multiplicaciones dominadas<div class="prog"><i style="width:${m / 78 * 100}%"></i></div><div class="mu">Dominada = 3 aciertos rápidos (${S.settings.thr / 1000} s o menos) en días distintos. 7×8 y 8×7 cuentan como una.</div></div>
+  <button class="big" data-act="tabs">Sesión corta<small>${shortQueue().length} preguntas: las que tocan hoy y algunas nuevas</small></button><button class="sec" data-act="tabs" data-full="1">Sesión completa<small style="display:block;font-weight:500">${inc.length} preguntas</small></button><p class="mu">Termina cuando contestas todas. Las falladas y lentas se repiten hasta que salgan bien.</p>
+  <details class="card"><summary>Elegir tablas (${tbl.length === 12 ? "todas" : tbl.join(", ")})</summary><div class="chips">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(x => `<button class="chip ${tbl.includes(x) ? "on" : ""}" data-act="tbl" data-n="${x}">${x}</button>`).join("")}</div><div class="chips"><button class="chip" data-act="tblset" data-n="1,2,3,4,5,6,7,8,9,10,11,12">Todas</button><button class="chip" data-act="tblset" data-n="6,7,8,9,12">Difíciles</button></div></details>
+  <div class="card"><b>Meta de velocidad</b><div class="chips">${THR_OPTIONS.map(t => `<button class="chip ${S.settings.thr === t ? "on" : ""}" data-act="thr" data-t="${t}">${t / 1000} s</button>`).join("")}</div></div>`;
+}
+function cellClass(k) { const f = S.facts[k]; return (!f || f.seen === 0) ? "c0" : "c" + f.box; }
+function statsHTML() {
+  const m = masteredCount(); const seen = ALL.filter(k => S.facts[k] && S.facts[k].seen > 0);
+  const allT = []; seen.forEach(k => { const mt = median(S.facts[k].t); if (mt) allT.push(mt); });
+  const med = allT.length ? fmt(median(allT)) : "–";
+  let grid = `<div class="grid"><div class="h"></div>` + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => `<div class="h">${n}</div>`).join("");
+  for (let a = 1; a <= 12; a++) {
+    grid += `<div class="h">${a}</div>`;
+    for (let b = 1; b <= 12; b++) {
+      const k = a <= b ? a + "-" + b : b + "-" + a; const f = S.facts[k];
+      grid += `<div role="button" tabindex="0" class="${cellClass(k)} ${statSel === k ? "sel" : ""}" data-act="cell" data-k="${k}">${f && f.seen ? f.box : ""}</div>`;
+    }
+  }
+  grid += `</div>`;
+  let det = `<div class="mu" style="margin-top:10px">Toca una casilla para ver el detalle.</div>`;
+  if (statSel) {
+    const [a, b] = parseKey(statSel); const f = S.facts[statSel];
+    det = `<div class="card" style="margin-top:10px"><b style="font-size:20px">${a} × ${b} = ${a * b}</b><br>` +
+      (f && f.seen ? `<span class="mu">Caja ${f.box}/5 · ${f.ok} aciertos · ${f.bad} fallos · tiempo típico ${f.t.length ? fmt(median(f.t)) : "–"}</span>` : `<span class="mu">Aún no la has practicado.</span>`) +
+      `<div style="margin-top:6px">${esc(trick(statSel))}</div></div>`;
+  }
+  const rows = [];
+  for (let n = 1; n <= 12; n++) {
+    const ks = ALL.filter(k => { const [a, b] = parseKey(k); return a === n || b === n; });
+    const md = ks.filter(isMastered).length;
+    const ts = ks.filter(k => S.facts[k] && S.facts[k].t.length).map(k => median(S.facts[k].t));
+    rows.push(`<div class="tr-row"><div class="n">×${n}</div><div class="prog"><i style="width:${Math.round(md / ks.length * 100)}%"></i></div><div class="v">${md}/${ks.length} · ${ts.length ? fmt(median(ts)) : "–"}</div></div>`);
+  }
+  const hard = seen.filter(k => !isMastered(k)).map(k => {
+    const f = S.facts[k]; const mt = median(f.t);
+    return { k, f, mt, sc: (6 - f.box) * 10 + f.bad * 3 + (mt ? mt / 1000 : 5) };
+  }).sort((x, y) => y.sc - x.sc).slice(0, 8);
+  const hardHTML = hard.length ? `<ul>` + hard.map(h => { const [a, b] = parseKey(h.k); return `<li><b>${a}×${b}</b> = ${a * b} · caja ${h.f.box} · ${h.f.bad} fallos · ${h.mt ? fmt(h.mt) : "sin acierto aún"}</li>`; }).join("") + `</ul>` : `<div class="mu">Aún no hay datos. Haz una sesión.</div>`;
+  return `<h1>Dominio de las tablas</h1>
+  <div class="row" style="margin-bottom:12px"><div class="stat"><b>${m}/78</b><span>dominadas</span></div><div class="stat"><b>${seen.length}</b><span>practicadas</span></div><div class="stat"><b>${med}</b><span>tiempo típico</span></div></div>
+  <div class="card">${grid}
+  <div class="leg"><span><i class="c0"></i>nueva</span><span><i class="c1"></i>1 falla</span><span><i class="c2"></i>2</span><span><i class="c3"></i>3</span><span><i class="c4"></i>4 dominada</span><span><i class="c5"></i>5</span></div>${det}</div>
+  ${progressCharts()}
+  <h2>Por tabla (dominadas · tiempo)</h2><div class="card">${rows.join("")}</div>
+  <h2>Las que más te cuestan</h2><div class="card">${hardHTML}</div>`;
+}
+function tricksHTML() {
+  const hk = ["6-6", "6-7", "6-8", "7-7", "7-8", "8-8", "6-9", "7-9", "8-9", "6-12", "7-12", "8-12"];
+  return `<h1>Trucos</h1>
+  <h2>Reglas rápidas</h2><div class="card"><ul>
+  <li><b>×10</b>: añade un 0.</li><li><b>×5</b>: mitad de ×10 (5×8 → 80 ÷ 2 = 40).</li><li><b>×2</b>: el doble.</li>
+  <li><b>×11</b> (hasta 9): repite el dígito (11×7 = 77). Para 10, 11, 12: n×10 + n.</li>
+  <li><b>×9</b>: decenas = n−1, unidades = 10−n (9×7 → 6 y 3 → 63). O n×10 − n.</li>
+  <li><b>×4</b>: doble del doble.</li><li><b>×3</b>: el doble y uno más.</li><li><b>×12</b>: ×10 más ×2 (12×7 = 70 + 14).</li></ul></div>
+  <h2>Las difíciles (6, 7, 8)</h2><div class="card"><ul>` +
+    hk.map(k => { const [a, b] = parseKey(k); return `<li><b>${a}×${b} = ${a * b}</b><br><span class="mu">${esc(trick(k))}</span></li>`; }).join("") + `</ul></div>
+  <div class="mu">Los trucos son para que no adivines. La meta es que la respuesta salga sola en menos de ${S.settings.thr / 1000} s: cuando un truco ya no te hace falta, lo dominaste.</div>`;
+}
+/* --- gráficas y progreso --- */
+function lineChart(pts, o) {
+  if (!pts.length) return `<div class="mu">Aún no hay datos.</div>`;
+  const W = 340, H = 150, pl = 38, pr = 16, pt = 18, pb = 24; const ys = pts.map(p => p.y).concat(o.goal != null ? [o.goal] : []);
+  const hi = o.max || Math.max(...ys) * 1.15 || 1, X = i => pts.length === 1 ? (pl + W - pr) / 2 : pl + i * (W - pl - pr) / (pts.length - 1), Y = v => pt + (1 - v / hi) * (H - pt - pb), f = v => v.toFixed(o.dec || 0) + (o.unit || "");
+  let g = [0, .5, 1].map(t => `<line x1="${pl}" x2="${W - pr}" y1="${Y(hi * t)}" y2="${Y(hi * t)}" stroke="#223253"/><text x="${pl - 5}" y="${Y(hi * t) + 4}" text-anchor="end" fill="#9db0d3" font-size="11">${f(hi * t)}</text>`).join("");
+  if (o.goal != null) g += `<line x1="${pl}" x2="${W - pr}" y1="${Y(o.goal)}" y2="${Y(o.goal)}" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${pl + 4}" y="${Y(o.goal) - 4}" fill="#22c55e" font-size="11">meta</text>`;
+  if (pts.length > 1) g += `<polyline points="${pts.map((p, i) => X(i) + "," + Y(p.y)).join(" ")}" fill="none" stroke="#4f8cff" stroke-width="2.5" stroke-linejoin="round"/>`;
+  g += pts.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.y)}" r="3.5" fill="#4f8cff"/>`).join("");
+  const L = pts.length - 1; g += [...new Set([0, L >> 1, L])].map(i => `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" fill="#9db0d3" font-size="11">${pts[i].x}</text>`).join("") + `<text x="${X(L)}" y="${Y(pts[L].y) - 8}" text-anchor="${L ? "end" : "middle"}" fill="#fff" font-size="12" font-weight="700">${f(pts[L].y)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${o.label}">${g}</svg>`;
+}
+const lab = k => +k.slice(8) + "/" + +k.slice(5, 7);
+const lastDays = (o, ok) => Object.keys(o).filter(k => ok(o[k])).sort().slice(-30);
+function progressCharts() {
+  const D = S.days, a = lastDays(D, d => d.ok > 0), b = lastDays(D, d => d.fa !== undefined && d.n), c = lastDays(D, d => d.m !== undefined);
+  return `<h2>Tu avance por día</h2><div class="card"><b>Tiempo medio por acierto</b>${lineChart(a.map(k => ({ x: lab(k), y: D[k].ms / D[k].ok / 1000 })), { goal: S.settings.thr / 1000, unit: " s", dec: 1, label: "Tiempo medio por día" })}</div>
+  <div class="card"><b>Respuestas rápidas</b>${lineChart(b.map(k => ({ x: lab(k), y: D[k].fa / D[k].n * 100 })), { unit: "%", max: 100, label: "Porcentaje de respuestas rápidas por día" })}</div>
+  <div class="card"><b>Multiplicaciones dominadas</b>${lineChart(c.map(k => ({ x: lab(k), y: D[k].m })), { max: 78, label: "Multiplicaciones dominadas por día" })}</div>`;
+}
+function weakSkills() {
+  return Object.keys(C.sk).map(id => { const s = C.sk[id], r = s.r, good = r.filter(x => x > 0), acc = r.length ? good.length / r.length : 0, sp = median(good); return { id, n: r.length, acc, sp, sc: (1 - acc) * 3 + Math.max(0, sp - 1) }; }).filter(x => x.n >= 5 && x.sc > .15).sort((a, b) => b.sc - a.sc).slice(0, 6);
+}
+function progHTML() {
+  const D = C.days, pr = lastDays(D, d => d.pr > 0), mn = lastDays(D, d => d.n > 0), st = LVS.reduce((t, l) => t + stars(l), 0), w = weakSkills(), tot = Object.values(D).reduce((t, d) => t + d.n, 0);
+  return `<h1>Progreso</h1>${rankHTML()}<div class="row" style="margin-bottom:12px"><div class="stat"><b>${LVS.filter(done).length}</b><span>niveles</span></div><div class="stat"><b>${n(st)}</b><span>de ${n(LVS.length * 3)} estrellas</span></div><div class="stat"><b>${n(tot)}</b><span>respuestas</span></div></div>
+  <div class="card"><b>Prueba de 60 segundos</b><div class="mu">Mejor resultado de cada día. Siempre tiene la misma dificultad, así que esta es tu mejora real.</div>${lineChart(pr.map(k => ({ x: lab(k), y: D[k].pr })), { label: "Aciertos en 60 segundos por día" })}</div>
+  <div class="card"><b>Minutos por día</b>${lineChart(mn.map(k => ({ x: lab(k), y: D[k].ms / 60000 })), { goal: C.set.goal, label: "Minutos de práctica por día" })}</div>
+  <h2>Lo que más te cuesta ahora</h2>${w.length ? `<button class="big" data-act="weak">Entrenar mis puntos débiles<small>${w.length * 4} preguntas de lo que más fallas o más tardas</small></button>` : ""}<div class="card">${w.length ? w.map(x => { const s = SKILL[x.id], l = s.u.lv.find(v => v.sk === s && v.k === (s.ks.includes("P") ? "P" : "A")); return `<button class="sec" style="text-align:left" data-act="lvl" data-id="${l.id}">${esc(s.name)}<span class="mu" style="display:block">${s.u.tr.name} · ${Math.round(x.acc * 100)}% de aciertos${x.sp ? ` · ${x.sp.toFixed(1)} veces el tiempo meta` : ""}</span></button>`; }).join("") : `<div class="mu">Aparecerá cuando contestes al menos 5 preguntas de una técnica y te falle la precisión o la velocidad.</div>`}</div>
+  <h2>Repaso programado</h2><div class="card"><b>${Object.keys(C.rv).length}</b> técnicas en repaso, <b>${dueSkills().length}</b> para hoy.<div class="mu">Cada técnica vuelve a 1, 3, 7, 16 y 35 días. Si la fallas, regresa al inicio.</div></div>`;
+}
+function settingsHTML() {
+  const c = { ok: "guardado también en tu cuenta de Claude", err: "tu cuenta de Claude dio error, solo en este dispositivo", off: "solo en este dispositivo" }[cloud];
+  return `<h1>Ajustes</h1><div class="card"><b>Ritmo del curso</b><div class="mu">Cambia el tiempo meta de todos los niveles.</div><div class="chips">${[[1.5, "Tranquilo"], [1, "Normal"], [.75, "Pro"]].map(x => `<button class="chip ${C.set.pace === x[0] ? "on" : ""}" data-act="pace" data-t="${x[0]}">${x[1]}</button>`).join("")}</div></div>
+  <div class="card"><b>Meta diaria</b><div class="chips">${[5, 10, 15, 20, 30].map(x => `<button class="chip ${C.set.goal === x ? "on" : ""}" data-act="goal" data-t="${x}">${x} min</button>`).join("")}</div></div>
+  <div class="card"><b>Modo experto</b><div class="mu">Quita la pista de cuántas cifras lleva la respuesta. Escribes el número, con punto si hace falta, y tocas Listo. No cambia la prueba de 60 segundos ni las tablas.</div><div class="chips"><button class="chip ${C.set.hard ? "" : "on"}" data-act="hard" data-t="0">Con pista</button><button class="chip ${C.set.hard ? "on" : ""}" data-act="hard" data-t="1">Sin pista</button></div></div>
+  <div class="card"><b>Vibrar al fallar</b><div class="chips"><button class="chip ${C.set.vib ? "on" : ""}" data-act="vib" data-t="1">Sí</button><button class="chip ${C.set.vib ? "" : "on"}" data-act="vib" data-t="0">No</button></div></div>
+  <div class="card"><b>Prueba de ubicación</b><div class="mu">Te salta las unidades que ya dominas. No borra nada de lo avanzado.</div><button class="sec" data-act="place" style="margin:8px 0 0">Encontrar mi nivel</button></div>
+  <div class="card"><b>Guardado</b><div class="mu">${storageOK ? "Tu progreso está " + c : "Este navegador bloquea el guardado; " + c}.</div><div class="row" style="margin-top:10px"><button data-act="bk">Ver respaldo</button><button data-act="bkcopy">Copiar respaldo</button></div>${backupText ? `<textarea id="bkta" readonly style="margin-top:8px">${esc(backupText)}</textarea>` : ""}
+  <label class="mu" for="bkin" style="display:block;margin:12px 0 4px">Restaurar: pega aquí tu respaldo</label><textarea id="bkin"></textarea><button class="sec" data-act="restore" style="margin-top:8px">Restaurar</button>${msg ? `<div>${esc(msg)}</div>` : ""}</div>
+  <div class="card"><b>Instalar en el celular</b><div class="mu">Android, en Chrome: menú ⋮ → Instalar app o Añadir a pantalla principal. iPhone, en Safari: Compartir → Agregar a inicio. Después abre sin internet.</div></div>
+  <div class="card"><b>Reiniciar</b><div class="mu">Borra el curso y las tablas. No se puede deshacer.</div><button class="sec" data-act="reset" style="margin-top:8px;${resetArm ? "background:#b91c1c" : ""}">${resetArm ? "Toca otra vez para borrar todo" : "Reiniciar todo"}</button></div>`;
+}
+
+/* ===================== MOTOR DE PRÁCTICA ===================== */
+// G.m: "tab" tablas · "lvl" nivel · "rev" repaso · "reto" prueba de 60 s
+function uniq(list, mk) { let x; for (let i = 0; i < 40; i++) { x = mk(); if (!list.slice(i < 25 ? 0 : -3).some(y => y.t === x.t)) return x; } return x; }
+// Pasos guiados: cada paso "x = y" se vuelve una mini pregunta.
+const toSteps = x => { const st = x.s.map(s => { const m = s.match(/^(.*) = (\$?[\d.,\/]+%?)$/); return m ? { l: m[1], r: m[2] } : { l: s, r: null }; }), ask = st.filter(p => p.r), z = ask[ask.length - 1]; if (!z || z.r.replace(/\D/g, "") !== x.a.replace(/\D/g, "")) st.push({ l: "Respuesta", r: x.a }); return st; };
+const guideable = x => !!x && !x.f && !x.ng && toSteps(x).filter(p => p.r).length > 1;
+const isFree = x => !x.guide && !x.k && G.m !== "reto" && G.m !== "place" && (C.set.hard || (G.l && G.l.u.id === "X4")) && /^\$?[\d,]+(\.\d+)?%?$/.test(x.a);
+function begin(g) {
+  clearInterval(tick); G = Object.assign({ start: Date.now(), paused: 0, n: 0, i: 0, retry: [], log: [], items: [] }, g);
+  if (G.m === "lvl" && !G.timed) {
+    const l = G.l; for (let i = 0; i < KQ[l.k]; i++) { const sk = l.sk || l.u.sk[i % l.u.sk.length]; const k = l.sk ? l.k : "P"; G.items.push(uniq(G.items, () => { const y = makeQ(sk, k); y.g = y.T * KF[l.k] * C.set.pace; return y; })); }
+    if (!l.sk) shuffle(G.items); if (l.k === "A") G.items.slice(0, 3).forEach(x => { x.guide = guideable(x); });
+  }
+  if (G.m === "rev" || G.m === "weak") { for (const id of G.ids) for (let j = 0; j < (G.m === "rev" ? 3 : 4); j++) G.items.push(uniq(G.items, () => { const y = makeQ(SKILL[id], "P"); y.g = y.T * 1.25 * C.set.pace; return y; })); shuffle(G.items); }
+  hist("play", null, view === "play" || view === "res" || view === "sum"); view = "play"; render(); window.scrollTo(0, 0); tick = setInterval(onTick, 80); nextQ();
+}
+const RETO = ["s3e", "r3e", "d1e", "s3b", "p1b", "m1d", "r3b", "p1a", "s2e"];
+function retoQ() { const i = G.i % (RETO.length + 1); if (i === RETO.length) { const a = R(3, 9), b = R(3, 9); return { t: `${a} × ${b}`, a: n(a * b), s: [`${a} × ${b} = ${a * b}`], g: 3, fs: 1 }; } return makeQ(SKILL[RETO[i]], "P"); }
+const elapsed = () => Date.now() - G.start - G.paused;
+function takeItem() {
+  if (G.m === "tab") { const k = pickNext(); if (!k) return null; const [a, b] = parseKey(k), sw = a !== b && Math.random() < .5; return { k, t: sw ? `${b} × ${a}` : `${a} × ${b}`, a: String(a * b), s: [trick(k)], g: S.settings.thr / 1000, fs: 1, tag: sess.flag[k] === "wrong" ? "Repetición: la fallaste" : sess.flag[k] === "slow" ? "Repetición: fue lenta" : "" }; }
+  if (G.m === "place") { G.n++; return placeItem(); }
+  G.n++;
+  if (G.timed) { if (elapsed() >= 60000) return null; const sk = G.l && pick(G.l.u.sk); const x = uniq(G.items, () => sk ? makeQ(sk, "P") : retoQ()); G.i++; G.items.push(x); return { ...x, first: true }; }
+  const ri = G.retry.findIndex(r => r.at <= G.n); if (ri >= 0) return G.retry.splice(ri, 1)[0].x;
+  if (G.i < G.items.length) return { ...G.items[G.i++], first: true };
+  return G.retry.length ? G.retry.shift().x : null;
+}
+function nextQ() {
+  clearTimeout(fbTimer); flashT.forEach(clearTimeout); flashT = [];
+  const x = takeItem(); if (!x) return finish();
+  q = { ...x, st: null, free: false, D: x.a.replace(/\D/g, "").length, buf: "", start: Date.now(), phase: "ask", pen: 0 };
+  if (x.guide && x.first) { q.st = toSteps(x); q.fa = x.a; q.gi = -1; } else q.free = isFree(x);
+  const L = x.t.length, size = L <= 9 ? 58 : L <= 13 ? 46 : L <= 18 ? 34 : L <= 26 ? 26 : 21;
+  $app.innerHTML = `<div class="top"><button class="ghost" data-act="quit">Terminar</button><div class="t" id="tl"></div><div class="mu" id="cnt"></div></div><div class="bar" style="margin-bottom:6px"><i id="pg" style="background:var(--ac)"></i></div><div class="bar"><i id="tb"></i></div>
+  <div class="q ${x.w ? "w" : ""}" id="qq" ${x.w ? "" : `style="font-size:${size}px"`}>${esc(x.t)}</div><div class="mu" style="text-align:center;min-height:18px" id="tag">${esc(x.tag || (x.first === false ? "Otra vez, para que quede" : ""))}</div><div id="gs"></div><div class="slots" id="sl"></div><div id="lower">${padHTML()}</div>`;
+  if (q.st) guide(); else slots(); topBar();
+  if (x.f) runFlash(); else if (G.m === "lvl" && G.l.k === "C") hideLater();
+}
+function guide() {
+  q.gi++; while (q.gi < q.st.length && !q.st[q.gi].r) q.gi++;
+  if (q.gi >= q.st.length) { q.a = q.fa; $("gs").innerHTML = ""; return submit(!q.bad, Date.now() - q.start); }
+  const p = q.st[q.gi], prev = q.st.slice(0, q.gi).slice(-2); q.a = p.r; q.D = p.r.replace(/\D/g, "").length; q.buf = "";
+  $("gs").innerHTML = `<div class="gs"><div class="mu">Paso ${q.gi + 1} de ${q.st.length}</div>${prev.map(s => `<div>${esc(s.l)}${s.r ? ` = ${esc(s.r)}` : ""}${s.bad ? ` <span style="color:#ff9d9d">← esta falló</span>` : " ✓"}</div>`).join("")}<b>${esc(p.l)} = ?</b></div>`; slots();
+}
+function guideStep(ok) { if (!ok) { q.bad = q.st[q.gi].bad = true; buzz(); } const me = q; q.phase = "wait"; setTimeout(() => { if (q !== me) return; q.phase = "ask"; guide(); }, 160); }
+const buzz = () => { if (C.set.vib) try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} };
+function runFlash() {
+  const k = G.l ? G.l.k : "P", ms = { A: 1700, P: 1400, R: 1000 }[k] || 1300, per = ms * q.fs * (C.set.pace === 1.5 ? 1.3 : C.set.pace === .75 ? .8 : 1), me = q;
+  q.phase = "flash"; $("sl").style.visibility = "hidden"; document.querySelector(".pad").classList.add("off"); const el = $("qq"); el.style.fontSize = "76px"; el.textContent = "";
+  $("tag").textContent = `${q.f.length} números. Suma en tu mente.`;
+  q.f.forEach((t, i) => { flashT.push(setTimeout(() => { el.textContent = t; }, 700 + i * per)); flashT.push(setTimeout(() => { el.textContent = ""; }, 700 + (i + .85) * per)); });
+  flashT.push(setTimeout(() => { if (q !== me) return; el.textContent = "= ?"; $("tag").textContent = ""; $("sl").style.visibility = ""; document.querySelector(".pad").classList.remove("off"); q.phase = "ask"; q.start = Date.now(); }, 700 + q.f.length * per));
+}
+function hideLater() { const me = q; flashT.push(setTimeout(() => { if (q === me && q.phase === "ask") { $("qq").textContent = "···"; $("tag").textContent = "Toca los puntos para verla otra vez (+3 s)"; q.hid = true; } }, 900 + 220 * q.t.replace(/\D/g, "").length)); }
+function peek() { if (!q || !q.hid || q.phase !== "ask") return; q.hid = false; q.start -= 3000; $("qq").textContent = q.t; $("tag").textContent = ""; hideLater(); }
+const padHTML = () => { const b = d => `<button data-d="${d}">${d}</button>`; const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(b).join(""), dk = `<button class="sm" data-act="idk">No sé</button>`, dl = `<button data-act="del" aria-label="Borrar">⌫</button>`; return q.free ? `<div class="pad x5">${nums}<button data-d="." aria-label="Punto decimal">.</button>${b(0)}${dl}${dk}<button class="go" data-act="send" style="grid-column:span 2">Listo</button></div>` : `<div class="pad">${nums}${dk}${b(0)}${dl}</div>`; };
+function slots() { if (q.free) { $("sl").textContent = (q.a[0] === "$" ? "$" : "") + (q.buf || "_") + (q.a.endsWith("%") ? "%" : ""); return; } let i = 0; $("sl").textContent = q.a.replace(/ r /, " residuo ").replace(/\d/g, () => i < q.buf.length ? q.buf[i++] : (i++, "_")); if (q.a.length > 7) $("sl").style.fontSize = "30px"; }
+function press(d) {
+  if (view !== "play" || !q || q.phase !== "ask") return;
+  if (q.free) { if (q.buf.length < 10 && !(d === "." && q.buf.includes("."))) { q.buf += d === "." && !q.buf ? "0." : d; slots(); } return; }
+  if (d === "." || q.buf.length >= q.D) return;
+  q.buf += d; slots(); if (q.buf.length !== q.D) return; const ok = q.buf === q.a.replace(/\D/g, "");
+  if (q.st) guideStep(ok); else submit(ok, Date.now() - q.start);
+}
+const send = () => { if (q && q.free && q.phase === "ask" && q.buf) submit(Math.abs(parseFloat(q.buf) - parseFloat(q.a.replace(/[$,%]/g, ""))) < 1e-9, Date.now() - q.start); };
+function topBar() {
+  let c, p;
+  if (G.m === "tab") { const dn = Object.keys(sess.done).length, pd = Object.keys(sess.flag).filter(k => !sess.done[k]), w = pd.filter(k => sess.flag[k] === "wrong").length; c = `${dn}/${sess.total} · ${w} mal · ${pd.length - w} lentas`; p = dn / sess.total; }
+  else if (G.m === "place") { c = `Camino ${Math.min(G.p.ti + 1, PLACE.length)} de ${PLACE.length}`; p = G.p.ti / PLACE.length; }
+  else if (G.timed) { c = `${G.log.filter(x => x.ok).length} aciertos`; p = 0; }
+  else { c = `${G.log.length}/${G.items.length}${G.retry.length ? ` · ${G.retry.length} por repetir` : ""}`; p = G.log.length / G.items.length; }
+  $("cnt").textContent = c; $("pg").style.width = p * 100 + "%"; onTick();
+}
+function onTick() {
+  if (!G || view !== "play" || document.hidden) return; const tl = $("tl"), tb = $("tb"), e = elapsed();
+  if (tl) tl.textContent = G.timed ? mmss(60000 - e) : mmss(e);
+  if (G.timed && e >= 60000 && q && q.phase !== "fb") return finish();
+  if (tb && q && q.phase === "ask" && !G.timed && !(G.l && G.l.k === "A")) { const r = (Date.now() - q.start) / 1000 / q.g; tb.style.width = Math.min(100, r * 100) + "%"; tb.className = r > 1.5 ? "over" : r > 1 ? "mid" : ""; }
+  const b = document.querySelector(".fb button.wait"); if (b && q && Date.now() - q.fbAt >= 800) b.classList.remove("wait");
+}
+function submit(ok, ms) {
+  q.phase = "fb"; q.fbAt = Date.now(); q.auto = 0; flashT.forEach(clearTimeout); const ratio = ms / 1000 / q.g, kind = G.l ? G.l.k : ""; let slow = ratio > 1.5 && !G.timed && kind !== "A" && kind !== "E" && G.m !== "place";
+  if (q.hid) $("qq").textContent = q.t;
+  if (!ok && !q.st) buzz();
+  if (G.m === "tab") { const g = record(q.k, ok, ms); slow = g === "slow"; save(); }
+  else {
+    const x = { ...q, first: false };
+    if (q.first) { G.log.push({ x, ok, ratio: q.st ? 0 : ratio, ms }); if (q.sk && !q.st) { const s = C.sk[q.sk] || (C.sk[q.sk] = { n: 0, ok: 0, r: [] }); s.n++; if (ok) s.ok++; s.r.push(ok ? r2(Math.min(ms / 1000 / (q.T * C.set.pace), 20)) || .01 : 0); if (s.r.length > 12) s.r.shift(); } }
+    if (G.m === "place") ok && ratio <= 1.5 ? G.p.hit++ : G.p.miss++;
+    else if (!ok && !G.timed && kind !== "E") G.retry.push({ x, at: G.n + 3 });
+    const d = today(); d.n++; if (ok) d.ok++; d.ms += Math.min(ms, 30000) + 700; saveC();
+  }
+  topBar(); const lw = $("lower"), full = q.f ? `${q.t} = ${q.a}` : q.t.includes("? ") && !q.w ? q.t.replace("?", q.a) : q.w ? q.a : `${q.t} = ${q.a.replace(" r ", ", residuo ")}`;
+  const brief = G.timed || kind === "E";
+  if (G.m === "place") { q.auto = 260; lw.innerHTML = `<div class="fb" style="background:var(--card);text-align:center"><div class="h">Anotado</div></div>`; }
+  else if (ok && !slow) { q.auto = 380; lw.innerHTML = `<div class="fb ok"><div class="h">Bien · ${fmt(ms)}</div></div>`; }
+  else if (brief) { q.auto = ok ? 380 : 1100; lw.innerHTML = `<div class="fb no"><div class="h">${esc(full)}</div></div>`; }
+  else lw.innerHTML = `<div class="fb ${ok ? "sl" : "no"}"><div class="h">${esc(full)}</div>${ok ? `<div>Correcta, pero tardaste ${fmt(ms)}. Meta: ${q.g.toFixed(1)} s</div>` : ""}${q.s.length === 1 && q.s[0] === full && q.sk ? `<p style="margin-top:8px">${esc(SKILL[q.sk].tip)}</p>` : (ok ? "" : drawFor(q)) + stepsHTML(q.s)}<button data-act="next" class="wait">Continuar</button></div>`;
+  if (q.auto) fbTimer = setTimeout(nextQ, q.auto);
+}
+function finish() {
+  clearInterval(tick); clearTimeout(fbTimer); flashT.forEach(clearTimeout); q = null; G.time = elapsed();
+  if (G.m === "tab") { save(); hist("tab", null, true); view = "sum"; render(); window.scrollTo(0, 0); return; }
+  const L = G.log, good = L.filter(x => x.ok), acc = L.length ? good.length / L.length : 0, sp = median(good.map(x => x.ratio).filter(x => x > 0)); G.acc = acc; G.sp = sp; G.ok = good.length; G.st = 0;
+  if (G.m === "lvl") {
+    const l = G.l, k = l.k; let s = 0;
+    if (G.timed) { const g = timedGoal(l); s = G.ok >= g[2] ? 3 : G.ok >= g[1] ? 2 : G.ok >= g[0] ? 1 : 0; if (acc < .7) s = Math.min(s, 1); }
+    else if (k === "A") s = acc >= 1 ? 3 : acc >= .9 ? 2 : acc >= .8 ? 1 : 0;
+    else s = acc >= .95 && sp <= 1 ? 3 : acc >= .9 && sp <= 1.5 ? 2 : acc >= .85 ? 1 : 0;
+    const o = C.lv[l.id] || [0, 0, 0, 0]; G.st = s; G.was = passed(l); C.lv[l.id] = [Math.max(o[0], s), Math.max(o[1], G.timed ? G.ok : Math.round(acc * 100)), G.timed || !sp ? o[2] : r2(o[2] ? Math.min(o[2], sp) : sp), o[3] + 1];
+    if (s >= need(l)) { if (l.sk && k !== "A" && !C.rv[l.sk.id]) schedule(l.sk.id, 1); if (k === "E") l.u.sk.forEach(x => { if (!C.rv[x.id]) schedule(x.id, 2); }); }
+  }
+  if (G.m === "rev") for (const id of G.ids) { const r = L.filter(x => x.x.sk === id); if (!r.length) continue; const okAll = r.length === 3 && r.every(x => x.ok) && median(r.map(x => x.ratio)) <= 1.5; G.up = (G.up || 0) + (okAll ? 1 : 0); schedule(id, okAll ? Math.min(5, C.rv[id].b + 1) : 1); }
+  if (G.m === "reto") { const d = today(); G.rec = Math.max(0, ...Object.values(C.days).map(x => x.pr)); d.pr = Math.max(d.pr, G.ok); }
+  if (G.m === "place") applyPlace();
+  saveC(); later(0); hist("home", null, true); view = "res"; render(); window.scrollTo(0, 0);
+}
+function resultHTML() {
+  const l = G.l, bad = []; G.log.filter(x => !x.ok).forEach(x => { if (bad.length < 8) bad.push(x.x); });
+  const errs = bad.length ? `<h2>Las que fallaste</h2>${bad.map(x => `<div class="card"><b>${esc(x.t)}</b>${x.w || !x.t.includes("?") ? " = " + esc(x.a) : ""}${stepsHTML(x.s)}</div>`).join("")}` : "";
+  const stat = `<div class="row" style="margin-bottom:12px"><div class="stat"><b>${G.ok}/${G.log.length}</b><span>aciertos a la primera</span></div>${G.timed ? "" : `<div class="stat"><b>${G.sp ? G.sp.toFixed(1) + "×" : "–"}</b><span>del tiempo meta</span></div>`}<div class="stat"><b>${mmss(G.time)}</b><span>duración</span></div></div>`;
+  if (G.m === "reto") return `<h1>Prueba de 60 segundos</h1><div class="card" style="text-align:center"><div style="font-size:64px;font-weight:800;line-height:1.1">${G.ok}</div>aciertos${G.ok > G.rec ? `<div><b>${G.rec ? `Nuevo récord. El anterior era ${G.rec}.` : "Este es tu punto de partida."}</b></div>` : `<div class="mu">Tu récord es ${G.rec}</div>`}</div>${stat}<button class="big" data-act="reto">Repetir</button><button class="sec" data-act="go" data-v="home">Volver al curso</button>${errs}`;
+  if (G.m === "place") { const p = G.p.pass, nx = nextLevel(); return `<h1>${p.length ? "Este es tu punto de partida" : "Empiezas desde los cimientos"}</h1>${rankHTML()}<div class="card">${p.length ? `Ya dominas <b>${p.length} ${p.length === 1 ? "unidad" : "unidades"}</b> y las salté:<ul>${p.map(id => `<li>${UNIT[id].tr.name}: ${UNIT[id].name}</li>`).join("")}</ul><div class="mu">Sus técnicas entran al repaso desde mañana, para confirmar que de verdad están firmes.</div>` : "Es lo mejor que te puede pasar: con las bases automáticas, lo demás sale fácil."}</div>${nx ? `<button class="big" data-act="lvl" data-id="${nx.id}">Empezar: ${esc(lvName(nx))}<small>${nx.u.tr.name} · ${KN[nx.k]}</small></button>` : ""}<button class="sec" data-act="go" data-v="home">Ver mi plan</button>`; }
+  if (G.m === "weak") return `<h1>Entrenamiento terminado</h1>${stat}<button class="big" data-act="go" data-v="prog">Ver mi progreso</button><button class="sec" data-act="go" data-v="home">Volver al curso</button>${errs}`;
+  if (G.m === "rev") { const more = dueSkills().length; return `<h1>Repaso terminado</h1><div class="card">${G.up || 0} de ${G.ids.length} técnicas siguen firmes y volverán más tarde. Las demás regresan mañana.</div>${stat}${more ? `<button class="big" data-act="rev">Seguir repasando (${more})</button>` : ""}<button class="${more ? "sec" : "big"}" data-act="go" data-v="home">Volver al curso</button>${errs}`; }
+  const okL = G.st >= need(l), nx = nextLevel(l.u.tr), rn = nextLevel(), g = G.timed && timedGoal(l);
+  const why = G.st === 3 ? "" : G.timed ? `Para la siguiente estrella: ${g[G.st]} aciertos${G.acc < .7 ? " y fallar menos: con menos de 70% de precisión el máximo es una" : ""}.` : l.k === "A" ? `Para la siguiente estrella: ${[8, 9, 10][G.st]} de 10 aciertos.` : G.acc < [.85, .9, .95][G.st] ? `Para la siguiente estrella necesitas ${[85, 90, 95][G.st]}% de aciertos. Baja la velocidad y asegura.` : `La precisión ya está. Te falta velocidad: llega a ${G.st === 1 ? "1.5 veces el" : "tu"} tiempo meta.`;
+  const unitDone = l.k === "E" && okL;
+  return `<div class="mu" style="text-align:center">${esc(lvName(l))} · ${KN[l.k]}</div><div class="stars" role="img" aria-label="${G.st} de 3 estrellas">${star(G.st)}</div><h1 style="text-align:center">${unitDone ? "Unidad superada" : okL ? "Nivel superado" : "Todavía no"}</h1>${why ? `<p style="text-align:center">${why}</p>` : ""}${!okL && C.lv[l.id][3] >= 3 ? `<div class="warn"><b>Llevas ${C.lv[l.id][3]} intentos.</b> ${l.sk && l.k !== "A" ? `No insistas igual: vuelve al paso a paso y regresa.` : G.acc < .85 ? "Repasa las técnicas que fallaste antes de volver a intentarlo." : ""} Si lo que falla es el tiempo, pon el ritmo Tranquilo en Ajustes.${l.sk && l.k !== "A" && l.sk.ks.includes("A") ? `<button class="sec" style="margin:10px 0 0" data-act="lvl" data-id="${l.sk.id}A">Volver a Aprende</button>` : ""}</div>` : ""}${stat}
+  ${okL && rn ? `<button class="big" data-act="lvl" data-id="${(nx && !unitDone ? nx : rn).id}">Siguiente: ${esc(lvName(nx && !unitDone ? nx : rn))}<small>${KN[(nx && !unitDone ? nx : rn).k]}</small></button>` : ""}<button class="${okL ? "sec" : "big"}" data-act="play" data-id="${l.id}">Repetir nivel</button><button class="sec" data-act="trk" data-id="${l.u.tr.id}">Ver el camino</button>${errs}`;
+}
+function summaryHTML() {
+  const L = sess.log, fl = Object.keys(sess.flag), wr = fl.filter(k => sess.flag[k] === "wrong"), sl = fl.filter(k => sess.flag[k] === "slow"), first = Object.keys(sess.tried).length - fl.length, okL = L.filter(x => x.g !== "wrong"), m = masteredCount(), gain = m - sess.masteredBefore;
+  const list = (t, a) => a.length ? `<h2>${t}</h2><div class="card"><ul>${a.map(k => { const [x, y] = parseKey(k); return `<li><b>${x}×${y} = ${x * y}</b><br><span class="mu">${esc(trick(k))}</span></li>`; }).join("")}</ul></div>` : "";
+  return `<h1>${Object.keys(sess.done).length === sess.total ? "Sesión terminada" : "Sesión interrumpida"}</h1><div class="row" style="margin-bottom:12px"><div class="stat"><b>${first}</b><span>bien a la primera</span></div><div class="stat"><b>${wr.length}</b><span>falladas</span></div><div class="stat"><b>${sl.length}</b><span>lentas</span></div></div>
+  <div class="card">Contestadas, con repeticiones: <b>${L.length}</b><br>Tiempo medio de aciertos: <b>${okL.length ? fmt(okL.reduce((t, x) => t + x.ms, 0) / okL.length) : "–"}</b><br>Duración: <b>${mmss(G.time)}</b><br>Dominadas: <b>${m}/78</b>${gain > 0 ? ` (+${gain})` : ""}</div><button class="big" data-act="tabs">Otra sesión</button><button class="sec" data-act="go" data-v="tab">Volver a Tablas</button>${list("Las que fallaste", wr)}${list("Las lentas", sl)}`;
+}
+
+/* ===================== EVENTOS ===================== */
+document.addEventListener("pointerdown", e => { const t = e.target.closest("[data-d]"); if (t) { e.preventDefault(); press(t.dataset.d); } });
+// lector de pantalla o teclado: el botón recibe un clic sin toque previo
+document.addEventListener("click", e => { const t = e.detail === 0 && e.target.closest("[data-d]"); if (t) press(t.dataset.d); });
+function playLevel(id) { const l = LV[id]; if (isOpen(l)) begin({ m: "lvl", l, timed: l.k === "T" }); }
+const next = () => { if (q && q.phase === "fb" && !q.auto && Date.now() - q.fbAt >= 800) nextQ(); };
+const del = () => { if (q && q.phase === "ask") { q.buf = q.buf.slice(0, -1); slots(); } };
+const stop = () => { clearInterval(tick); clearTimeout(fbTimer); flashT.forEach(clearTimeout); q = null; };
+const ACT = {
+  go: t => go(t.dataset.v), trk: t => go("trk", t.dataset.id), lvl: t => go("lvl", t.dataset.id), play: t => playLevel(t.dataset.id),
+  exm: () => { exQ = null; render(); }, rev: () => { const ids = dueSkills().slice(0, 8); if (ids.length) begin({ m: "rev", ids }); }, reto: () => begin({ m: "reto", timed: true }),
+  tv: t => { tabV = t.dataset.v; render(); }, tabs: t => { startSessionState(!!t.dataset.full); begin({ m: "tab" }); },
+  tbl: t => { const x = +t.dataset.n, a = S.settings.tables, i = a.indexOf(x); if (i >= 0) { if (a.length > 1) a.splice(i, 1); } else a.push(x); a.sort((p, r) => p - r); save(); render(); document.querySelector("details").open = true; },
+  tblset: t => { S.settings.tables = t.dataset.n.split(",").map(Number); save(); render(); document.querySelector("details").open = true; },
+  cell: t => { statSel = t.dataset.k; render(); }, thr: t => { S.settings.thr = +t.dataset.t; save(); render(); },
+  pace: t => { C.set.pace = +t.dataset.t; saveC(); render(); }, goal: t => { C.set.goal = +t.dataset.t; saveC(); render(); },
+  bk: () => { backupText = JSON.stringify({ tablas: S, curso: C }); render(); },
+  bkcopy: () => { backupText = JSON.stringify({ tablas: S, curso: C }); const d = ok => { msg = ok ? "Respaldo copiado." : "No se pudo copiar solo: selecciona el texto de arriba y cópialo."; render(); }; try { navigator.clipboard.writeText(backupText).then(() => d(true), () => d(false)); } catch (e) { d(false); } },
+  restore: () => { try { const o = JSON.parse($("bkin").value), s = sanitize(o.tablas || (o.facts ? o : null)), c = o.curso ? sanitizeC(o.curso) : null; if (!s && !c) throw 0; if (s) { S = s; save(); } if (c) { c.era = Date.now(); C = c; saveC(); } msg = "Progreso restaurado."; } catch (e) { msg = "Ese texto no es un respaldo válido."; } render(); },
+  reset: () => { if (!resetArm) resetArm = true; else { S = freshState(); C = freshC(); C.era = Date.now(); save(); saveC(); resetArm = false; backupText = ""; msg = "Progreso reiniciado."; } render(); },
+  quit: () => { if (G.m === "tab" || (G.m === "place" && G.p.pass.length)) return finish(); stop(); later(0); G.m === "lvl" ? go("lvl", G.l.id) : go("home"); },
+  hard: t => { C.set.hard = t.dataset.t === "1"; saveC(); render(); }, vib: t => { C.set.vib = t.dataset.t === "1"; saveC(); render(); },
+  place: () => begin({ m: "place", p: { ti: 0, us: null, hit: 0, miss: 0, pass: [] } }),
+  weak: () => { const ids = weakSkills().map(x => x.id); if (ids.length) begin({ m: "weak", ids }); },
+  next, del, send, idk: () => { if (q && q.phase === "ask") q.st ? guideStep(false) : submit(false, Date.now() - q.start); }
+};
+document.addEventListener("click", e => { if (e.target.id === "qq") return peek(); const t = e.target.closest("[data-act]"); if (t) ACT[t.dataset.act](t); });
+document.addEventListener("keydown", e => {
+  if (view !== "play" || !q) return;
+  if (e.key === "Enter" && q.free && q.phase === "ask") { e.preventDefault(); return send(); }
+  if (/^[\d.]$/.test(e.key)) press(e.key); else if (e.key === "Backspace") del(); else if ((e.key === "Enter" || e.key === " ") && q.phase === "fb") { e.preventDefault(); if (!e.repeat) next(); }
+});
+document.addEventListener("visibilitychange", () => {
+  if (view !== "play" || !G) return;
+  if (document.hidden) { hiddenAt = Date.now(); clearTimeout(fbTimer); return; }
+  const d = Date.now() - hiddenAt; G.paused += d; if (!q) return;
+  if (q.phase === "ask") q.start = Math.min(Date.now(), q.start + d); else if (q.phase === "fb" && q.auto) fbTimer = setTimeout(nextQ, 500);
+});
+document.addEventListener("keydown", e => { const t = (e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest('[role="button"][data-act]'); if (t) { e.preventDefault(); ACT[t.dataset.act](t); } });
+// botón Atrás del celular: regresa una pantalla en vez de cerrar la app
+window.addEventListener("popstate", e => { if (view === "play") { stop(); later(0); } const x = e.state || { v: "home" }; go(x.v === "play" ? "home" : x.v, x.a, true); });
+window.addEventListener("pagehide", () => { if (dirtyS || dirtyC) push(); });
+lsLoad(); hist("home", null, true); render(); initCloud();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+}
+</script>
+</body>
+</html>
